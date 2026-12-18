@@ -1,0 +1,174 @@
+.filter-pill {
+  height: 36px;
+  padding: 0 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #292524;
+  background-color: #fcfaf5;
+  border: 1px solid #e6e0d5;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-pill:hover {
+  background-color: #f4efe6;
+  border-color: #d6cfc2;
+  color: #1c1917;
+}
+
+.filter-pill--primary {
+  background-color: #3f6e49 !important;
+  border-color: #3f6e49 !important;
+  color: #ffffff !important;
+}
+
+.filter-pill--primary:hover {
+  background-color: #345c3d !important;
+  border-color: #345c3d !important;
+}
+
+.filter-pill--selected {
+  border-color: #3f6e49;
+  background-color: #eef3e8;
+  color: #1f3322;
+}
+
+/* Soft tinted quick pills */
+.filter-pill--tinted {
+  background-color: #f9f2ec;
+  border-color: #efe5dc;
+}
+
+.filter-pill--tinted.is-active {
+  border-width: 1.5px;
+}
+
+.filter-pill--danger.is-active {
+  background-color: #fcede9;
+  border-color: #c83e2b;
+  color: #8f2618;
+}
+
+.filter-pill--warning.is-active {
+  background-color: #fdf3dc;
+  border-color: #d4891c;
+  color: #8a560b;
+}
+
+.filter-pill--success.is-active {
+  background-color: #eef3e8;
+  border-color: #3f6e49;
+  color: #1f3322;
+}
+
+/* Dots & Flame */
+.quick-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.quick-dot--danger {
+  background-color: #c83e2b;
+}
+
+.quick-dot--warning {
+  background-color: #d4891c;
+}
+
+.quick-dot--success {
+  background-color: #3f6e49;
+}
+
+.quick-flame {
+  color: #c83e2b;
+}
+
+/* Divider & Menus */
+.filter-divider {
+  width: 1px;
+  height: 22px;
+  background-color: #e4ddd1;
+}
+
+.filter-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  min-width: 175px;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid #e0dad0;
+  background-color: #fcfaf5;
+  box-shadow: 0 8px 20px rgba(35, 33, 28, 0.08);
+  font-size: 0.85rem;
+}
+
+.filter-menu__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: #23211c;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.filter-menu__item:hover,
+.filter-menu__item:focus-visible {
+  background-color: #f1ece1;
+  color: #23211c;
+  outline: none;
+}
+
+.filter-menu__item.is-selected {
+  background-color: #dfe4d4;
+  color: #1f3323;
+  font-weight: 500;
+}
+
+.more-filters-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  z-index: 40;
+  width: 248px;
+  border-radius: 14px;
+  border: 1px solid #e0dad0;
+  background-color: #fcfaf5;
+  box-shadow: 0 10px 24px rgba(35, 33, 28, 0.09);
+}
+
+.more-filters-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c766c;
+  margin-bottom: 5px;
+}
+
+.more-filters-reset {
+  color: #6b655e !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.more-filters-reset:hover {
+  color: #23211c !important;
+}

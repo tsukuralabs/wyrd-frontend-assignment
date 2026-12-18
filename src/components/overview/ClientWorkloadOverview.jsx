@@ -1,0 +1,140 @@
+import { useMemo } from 'react';
+import workItems from '../../../data/work-items.json';
+import { BarChartIcon } from '../../icons/icons';
+import './ClientWorkloadOverview.css';
+
+const ClientWorkloadOverview = ({
+  items = workItems.items,
+  today = workItems.today,
+  selectedClient = null,
+  onSelectClient,
+}) => {
+  const clients = useMemo(() => {
+    const map = new Map();
+
+    for (const item of items) {
+      if (!map.has(item.client)) {
+        map.set(item.client, {
+          name: item.client,
+          total: 0,
+          done: 0,
+          inProgress: 0,
+          blocked: 0,
+          urgent: 0,
+          overdue: 0,
+        });
+      }
+
+      const entry = map.get(item.client);
+      const isDone = item.status === 'done';
+
+      entry.total += 1;
+      if (isDone) entry.done += 1;
+      if (item.status === 'in_progress') entry.inProgress += 1;
+      if (item.status === 'blocked') entry.blocked += 1;
+      if (!isDone && item.priority === 'urgent') entry.urgent += 1;
+      if (!isDone && item.due && item.due < today) entry.overdue += 1;
+    }
+
+    return Array.from(map.values()).map((c) => {
+      // Pick the most actionable badge + bar color for each client
+      let badgeText = `${c.inProgress} active`;
+      let badgeTone = 'success';
+      let barTone = 'success';
+
+      if (c.blocked > 0) {
+        badgeText = `${c.blocked} blocked`;
+        badgeTone = 'warning';
+        barTone = 'warning';
+      } else if (c.urgent > 0) {
+        badgeText = `${c.urgent} urgent`;
+        badgeTone = 'danger';
+        barTone = c.urgent >= 2 ? 'danger' : 'success';
+      } else if (c.overdue > 0) {
+        badgeText = `${c.overdue} overdue`;
+        badgeTone = 'danger';
+        barTone = 'success';
+      }
+
+      // Progress bar reflects active + completed work share
+      const activeShare = c.total
+        ? Math.round(((c.inProgress + c.done) / c.total) * 100)
+        : 0;
+
+      return {
+        ...c,
+        badgeText,
+        badgeTone,
+        barTone,
+        progressPct: Math.min(100, Math.max(12, activeShare)),
+      };
+    });
+  }, [items, today]);
+
+  return (
+    <section
+      className="workload-card my-3"
+      aria-label="Client Workload Overview"
+    >
+      {/* Header Row */}
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <div className="d-flex align-items-center gap-2">
+          <span className="workload-card__icon d-inline-flex align-items-center">
+            <BarChartIcon />
+          </span>
+          <h2 className="workload-card__title m-0">Client Workload Overview</h2>
+        </div>
+      </div>
+
+      {/* Clients Grid */}
+      <div className="row g-0 workload-grid">
+        {clients.map((client) => (
+          <div
+            key={client.name}
+            className="col-12 col-sm-6 col-lg workload-col"
+          >
+            <button
+              type="button"
+              className={`workload-item w-100 text-start ${
+                selectedClient === client.name ? 'is-selected' : ''
+              }`}
+              aria-pressed={selectedClient === client.name}
+              onClick={() => onSelectClient?.(client.name)}
+              title={`${client.done} done · ${client.inProgress} in progress · ${client.blocked} blocked · ${client.overdue} overdue`}
+            >
+              <div className="workload-item__name text-truncate">
+                {client.name}
+              </div>
+
+              <div className="workload-item__meta">
+                <span className="workload-item__total">
+                  {client.total} total
+                </span>
+                <span className="mx-1 text-muted">&bull;</span>
+                <span className={`workload-badge--${client.badgeTone}`}>
+                  {client.badgeText}
+                </span>
+              </div>
+
+              <div
+                className={`progress workload-progress workload-progress--${client.barTone}`}
+                role="progressbar"
+                aria-label={`${client.name} workload progress`}
+                aria-valuenow={client.progressPct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <div
+                  className="progress-bar rounded-pill"
+                  style={{ width: `${client.progressPct}%` }}
+                />
+              </div>
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default ClientWorkloadOverview;

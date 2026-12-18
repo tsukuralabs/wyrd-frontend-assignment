@@ -1,0 +1,34 @@
+.completed-box {
+  border-color: #e2dfd5;
+}
+
+.completed-box__header {
+  background-color: #f2f0e8;
+  border-bottom-color: #e4e1d6;
+}
+
+.completed-box__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #6b7768;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.completed-box__title {
+  color: #465043;
+}
+
+.completed-box__view-all:hover {
+  color: #465043;
+}
+
+.completed-page-tab.is-active {
+  background-color: #f2f0e8;
+  border-color: #b4bab0;
+  color: #3f473c;
+}

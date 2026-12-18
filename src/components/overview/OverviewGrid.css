@@ -1,0 +1,95 @@
+.overview-card {
+  position: relative;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  border-top-width: 2.5px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06);
+}
+
+.overview-card:hover .overview-card__arrow {
+  transform: translateX(3px);
+}
+
+/* Danger (Overdue & Urgent / High) */
+.overview-card--danger {
+  background-color: #fcede9;
+  border-color: #f3d7d1;
+  border-top-color: #c83e2b;
+}
+
+.overview-card--danger .overview-card__icon {
+  color: #c83e2b;
+}
+
+.overview-card--danger .overview-card__arrow {
+  background-color: rgba(200, 62, 43, 0.1);
+  color: #3a2320;
+}
+
+/* Warning (Blocked) */
+.overview-card--warning {
+  background-color: #fdf3dc;
+  border-color: #f1dfba;
+  border-top-color: #d4891c;
+}
+
+.overview-card--warning .overview-card__icon {
+  color: #d4891c;
+}
+
+.overview-card--warning .overview-card__arrow {
+  background-color: rgba(212, 137, 28, 0.12);
+  color: #3d2e16;
+}
+
+/* Success (In Progress) */
+.overview-card--success {
+  background-color: #eef3e8;
+  border-color: #dbe4d2;
+  border-top-color: #46784c;
+}
+
+.overview-card--success .overview-card__icon {
+  color: #46784c;
+}
+
+.overview-card--success .overview-card__arrow {
+  background-color: rgba(70, 120, 76, 0.11);
+  color: #1f3322;
+}
+
+/* Typography & Arrow */
+.overview-card__count {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: #1c1917;
+  margin-bottom: 0.2rem;
+}
+
+.overview-card__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1c1917;
+  line-height: 1.25;
+}
+
+.overview-card__subtitle {
+  font-size: 0.78rem;
+  color: #6b655e;
+  margin-top: 0.1rem;
+}
+
+.overview-card__arrow {
+  width: 34px;
+  height: 34px;
+  align-self: flex-end;
+  transition: transform 0.15s ease;
+}

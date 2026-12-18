@@ -1,0 +1,70 @@
+import { useMemo } from 'react';
+import workItems from '../../../data/work-items.json';
+import peopleAndClients from '../../../data/people-and-clients.json';
+import { ArrowRightIcon } from '../../icons/icons';
+import {
+  buildPeopleAndClientMaps,
+  getAttentionItems,
+} from '../../utils/attentionUtils';
+import RenderAttentionData from './RenderAttentionData';
+import './AttentionBox.css';
+
+/**
+ * Displays the Needs Attention summary card with top-priority items
+ * and a View all trigger to inspect every item requiring attention.
+ */
+const AttentionBox = ({
+  items = workItems.items,
+  today = workItems.today,
+  peopleData = peopleAndClients,
+  previewLimit = 3,
+  emptyMessage,
+  onViewAll,
+  onSelectItem,
+}) => {
+  const { peopleMap } = useMemo(
+    () => buildPeopleAndClientMaps(peopleData),
+    [peopleData]
+  );
+
+  const attentionItems = useMemo(
+    () => getAttentionItems(items, today),
+    [items, today]
+  );
+
+  return (
+    <section className="attention-box my-3" aria-label="Needs Attention">
+      <div className="attention-box__header">
+        <div className="attention-box__title-group">
+          <span className="attention-box__indicator" aria-hidden="true">
+            <span className="attention-box__indicator-dot" />
+          </span>
+          <h2 className="attention-box__title">Needs Attention</h2>
+          <span className="attention-box__count">({attentionItems.length})</span>
+        </div>
+
+        <button
+          type="button"
+          className="attention-box__view-all"
+          onClick={() => onViewAll?.()}
+        >
+          <span>View all</span>
+          <span className="attention-box__view-all-arrow">
+            <ArrowRightIcon />
+          </span>
+        </button>
+      </div>
+
+      <RenderAttentionData
+        items={attentionItems}
+        today={today}
+        peopleMap={peopleMap}
+        limit={previewLimit}
+        emptyMessage={emptyMessage}
+        onSelectItem={onSelectItem}
+      />
+    </section>
+  );
+};
+
+export default AttentionBox;

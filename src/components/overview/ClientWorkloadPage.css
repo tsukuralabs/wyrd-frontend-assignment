@@ -1,0 +1,130 @@
+.client-workload-card {
+  background-color: #fcfaf5;
+  border: 1px solid #e6dfd3;
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.client-workload-card:hover {
+  border-color: #cfc6b6;
+  box-shadow: 0 6px 16px rgba(35, 33, 28, 0.05);
+  transform: translateY(-1px);
+}
+
+.client-workload-card.is-selected {
+  border-color: #3f6e49;
+  background-color: #f4f7f1;
+  box-shadow: 0 0 0 1px #3f6e49;
+}
+
+.client-workload-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.client-workload-card__brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #f1ece1;
+  color: #57534a;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.client-workload-card__risk {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.client-workload-card__risk--danger {
+  background-color: #fcede9;
+  color: #9e3226;
+}
+
+.client-workload-card__risk--warning {
+  background-color: #fdf3dc;
+  color: #8a560b;
+}
+
+.client-workload-card__risk--success {
+  background-color: #ecf2e6;
+  color: #3a633d;
+}
+
+.client-workload-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ece6da;
+}
+
+.client-workload-metric__label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8f8a7d;
+}
+
+.client-workload-metric__value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #23211c;
+}
+
+.client-workload-metric__value.is-danger {
+  color: #b93829;
+}
+
+.client-workload-metric__value.is-warning {
+  color: #a66912;
+}
+
+.client-workload-metric__value.is-success {
+  color: #3a633d;
+}
+
+.client-workload-owner-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: #f1ece1;
+  color: #3f3b34;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.client-workload-drill-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3f6e49;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.client-workload-drill-btn:hover {
+  text-decoration: underline;
+}
+
+.client-workload-tab.is-active {
+  background-color: #eef3e8;
+  border-color: #9bb895;
+  color: #1f3322;
+}

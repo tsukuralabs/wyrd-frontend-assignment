@@ -1,0 +1,335 @@
+.attention-box {
+  background-color: #fdfbf7;
+  border: 1px solid #eed9d6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(35, 33, 28, 0.04);
+}
+
+.attention-box__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 22px;
+  background-color: #faeeec;
+  border-bottom: 1px solid #f2dedb;
+}
+
+.attention-box__title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Non-exclamation alert indicator: soft halo ring + crisp terracotta dot */
+.attention-box__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: rgba(185, 56, 41, 0.14);
+  flex-shrink: 0;
+}
+
+.attention-box__indicator-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #b93829;
+}
+
+.attention-box__title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #9e3226;
+  letter-spacing: -0.01em;
+}
+
+.attention-box__count {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #6b655e;
+}
+
+.attention-box__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: #23211c;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.attention-box__view-all:hover {
+  color: #9e3226;
+}
+
+.attention-box__view-all-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.attention-box__view-all:hover .attention-box__view-all-arrow {
+  transform: translateX(3px);
+}
+
+/* Attention Table */
+.attention-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.attention-table thead th {
+  padding: 12px 14px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8a7d;
+  border-bottom: 1px solid #f0ebe2;
+  background-color: #fdfbf7;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.attention-table thead th:first-child,
+.attention-table tbody td:first-child {
+  padding-left: 22px;
+}
+
+.attention-table thead th:last-child,
+.attention-table tbody td:last-child {
+  padding-right: 22px;
+  text-align: right;
+}
+
+.attention-table tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #f3efe7;
+  vertical-align: middle;
+  background-color: #fdfbf7;
+  transition: background-color 0.12s ease;
+}
+
+.attention-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.attention-table__row--interactive {
+  cursor: pointer;
+}
+
+.attention-table tbody tr:hover td {
+  background-color: #f8f3ea;
+}
+
+.attention-cell-id {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #9c9689;
+  white-space: nowrap;
+}
+
+.attention-cell-title {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #23211c;
+  min-width: 220px;
+}
+
+.attention-cell-meta {
+  font-size: 13px;
+  color: #4f4a42;
+  white-space: nowrap;
+}
+
+/* Status Pills */
+.attention-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.attention-status-pill--blocked {
+  background-color: #edc88c;
+  color: #754a10;
+}
+
+.attention-status-pill--client_review {
+  background-color: #f6e6c9;
+  color: #705121;
+}
+
+.attention-status-pill--in_progress {
+  background-color: #dfecd5;
+  color: #3a5f35;
+}
+
+.attention-status-pill--todo {
+  background-color: #ece8dd;
+  color: #57534a;
+}
+
+.attention-status-pill--done {
+  background-color: #e4ece1;
+  color: #476842;
+}
+
+/* Priority Cell */
+.attention-priority {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.attention-priority--normal {
+  color: #3f3b34;
+}
+
+.attention-priority--high {
+  color: #23211c;
+  font-weight: 500;
+}
+
+.attention-priority--low {
+  color: #8f8a7d;
+}
+
+.attention-priority--urgent {
+  color: #b93829;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.attention-cell-owners {
+  font-size: 13px;
+  color: #3f3b34;
+  white-space: nowrap;
+}
+
+.attention-cell-due {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.attention-cell-due.is-overdue {
+  color: #b93829;
+}
+
+.attention-cell-due.is-upcoming {
+  color: #57534a;
+}
+
+.attention-reason-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.attention-reason-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.attention-reason-tag--overdue {
+  background-color: #fcede9;
+  color: #a33227;
+}
+
+.attention-reason-tag--blocked {
+  background-color: #fdf3dc;
+  color: #8a560b;
+}
+
+.attention-reason-tag--urgent {
+  background-color: #f9e3e0;
+  color: #9e3226;
+}
+
+.attention-empty-state {
+  padding: 32px 22px;
+  text-align: center;
+  color: #6b655e;
+  font-size: 13.5px;
+  background-color: #fdfbf7;
+}
+
+/* View All Page */
+.attention-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #e0dad0;
+  background-color: #fcfaf5;
+  color: #23211c;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attention-page-back:hover {
+  background-color: #f4efe6;
+  border-color: #cfc8ba;
+}
+
+.attention-page-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #e4ddd1;
+  background-color: #fcfaf5;
+  color: #4f4a42;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.attention-page-tab:hover {
+  background-color: #f4efe6;
+  color: #23211c;
+}
+
+.attention-page-tab.is-active {
+  background-color: #faeeec;
+  border-color: #d99f98;
+  color: #9e3226;
+}
+
+.attention-detail-drawer {
+  background-color: #fcfaf5;
+  border: 1px solid #e6dfd3;
+  border-radius: 14px;
+  padding: 18px 22px;
+}

@@ -1,0 +1,109 @@
+.themed-select__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #23211c;
+  background-color: #fcfaf5;
+  border: 1px solid #e0dad0;
+  box-shadow: 0 1px 2px rgba(35, 33, 28, 0.03);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.themed-select__trigger--pill {
+  height: 36px;
+  padding: 0 13px 0 15px;
+  border-radius: 999px;
+}
+
+.themed-select__trigger--field {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-weight: 400;
+}
+
+.themed-select__trigger:hover {
+  background-color: #f4efe6;
+  border-color: #cfc8ba;
+  color: #1c1917;
+}
+
+.themed-select__trigger:focus-visible {
+  outline: 2px solid rgba(63, 110, 73, 0.35);
+  outline-offset: 2px;
+}
+
+.themed-select__trigger--pill.is-filtered {
+  border-color: #3f6e49;
+  background-color: #eef3e8;
+  color: #1f3322;
+}
+
+.themed-select__chevron {
+  display: inline-flex;
+  align-items: center;
+  color: #6b655e;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.themed-select__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.themed-select__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  min-width: 175px;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid #e0dad0;
+  background-color: #fcfaf5;
+  box-shadow: 0 8px 20px rgba(35, 33, 28, 0.08);
+}
+
+.themed-select__menu--right {
+  left: auto;
+  right: 0;
+}
+
+.themed-select__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: #23211c;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.themed-select__item:hover,
+.themed-select__item:focus-visible {
+  background-color: #f1ece1;
+  color: #23211c;
+  outline: none;
+}
+
+.themed-select__item.is-selected {
+  background-color: #dfe4d4;
+  color: #1f3323;
+  font-weight: 500;
+}
