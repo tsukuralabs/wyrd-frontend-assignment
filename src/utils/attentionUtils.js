@@ -311,6 +311,96 @@ export function filterMainWorkItems(
 }
 
 /**
+ * Groups filtered work items by Status, Client, or Due Date for the main dashboard.
+ */
+export function buildWorkGroups(
+  items = [],
+  today = '',
+  groupBy = 'Priority',
+  hideDone = true
+) {
+  const visibleItems = hideDone
+    ? items.filter((item) => item.status !== 'done')
+    : items;
+
+  const sortByDueAndId = (list) =>
+    [...list].sort((a, b) => {
+      if (a.due !== b.due) return (a.due || '').localeCompare(b.due || '');
+      return a.id.localeCompare(b.id);
+    });
+
+  if (groupBy === 'Status') {
+    const statusOrder = [
+      { key: 'blocked', title: 'Blocked', tone: 'warning' },
+      { key: 'client_review', title: 'Client Review', tone: 'warning' },
+      { key: 'in_progress', title: 'In Progress', tone: 'success' },
+      { key: 'todo', title: 'To Do', tone: 'neutral' },
+      ...(!hideDone ? [{ key: 'done', title: 'Done', tone: 'neutral' }] : []),
+    ];
+
+    return statusOrder
+      .map((group) => ({
+        ...group,
+        items: sortByDueAndId(
+          visibleItems.filter((item) => item.status === group.key)
+        ),
+      }))
+      .filter((group) => group.items.length > 0);
+  }
+
+  if (groupBy === 'Client') {
+    const map = new Map();
+    for (const item of visibleItems) {
+      if (!map.has(item.client)) map.set(item.client, []);
+      map.get(item.client).push(item);
+    }
+
+    return Array.from(map.entries()).map(([clientName, clientItems]) => {
+      const hasRisk = clientItems.some(
+        (item) => getAttentionFlags(item, today).needsAttention
+      );
+      return {
+        key: clientName,
+        title: clientName,
+        tone: hasRisk ? 'danger' : 'success',
+        items: sortByDueAndId(clientItems),
+      };
+    });
+  }
+
+  if (groupBy === 'Due Date') {
+    const buckets = [
+      { key: 'overdue', title: 'Overdue', tone: 'danger', items: [] },
+      { key: 'due_today', title: 'Due Today', tone: 'warning', items: [] },
+      { key: 'this_week', title: 'Next 7 Days', tone: 'success', items: [] },
+      { key: 'later', title: 'Later', tone: 'neutral', items: [] },
+    ];
+
+    for (const item of visibleItems) {
+      const diff = getDayDiff(item.due, today);
+      if (item.status !== 'done' && diff !== null && diff < 0) {
+        buckets[0].items.push(item);
+      } else if (diff === 0) {
+        buckets[1].items.push(item);
+      } else if (diff !== null && diff > 0 && diff <= 7) {
+        buckets[2].items.push(item);
+      } else {
+        buckets[3].items.push(item);
+      }
+    }
+
+    return buckets
+      .map((bucket) => ({
+        ...bucket,
+        items: sortByDueAndId(bucket.items),
+      }))
+      .filter((bucket) => bucket.items.length > 0);
+  }
+
+  return [];
+}
+
+/**
  * Resolves owner initials into readable "Name (Role)" strings from people-and-clients.json.
  */
 export function resolveOwners(ownerInitials = [], peopleMap) {

@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
 import Search from '../search/Search';
-import OverviewGrid from '../overview/OverviewGrid';
 import ClientWorkloadOverview from '../overview/ClientWorkloadOverview';
 import AttentionBox from '../attention-box/AttentionBox';
 import InProgressBox from '../in-progress-box/InProgressBox';
 import OnTrackBox from '../on-track-box/OnTrackBox';
 import CompletedBox from '../completed-box/CompletedBox';
+import GroupedWorkBoxes from './GroupedWorkBoxes';
 import FilterButton from '../buttons/FilterButton';
 import FilterPills from '../buttons/FilterPills';
 import FiltersMenu from '../buttons/FiltersMenu';
@@ -232,23 +232,6 @@ const Body = ({
             </div>
           )}
 
-          <OverviewGrid
-            items={filteredItems}
-            today={workItems.today}
-            onCardClick={(cardKey) => {
-              const map = {
-                overdue: 'overdue',
-                blocked: 'blocked',
-                urgent_high: 'urgent',
-                in_progress: 'in_progress',
-              };
-              const target = map[cardKey];
-              if (target) {
-                setQuickFilter((prev) => (prev === target ? null : target));
-              }
-            }}
-          />
-
           <ClientWorkloadOverview
             selectedClient={selectedClient}
             onSelectClient={(clientName) =>
@@ -318,53 +301,64 @@ const Body = ({
             </div>
           </div>
 
-          <AttentionBox
-            items={filteredItems}
-            today={workItems.today}
-            emptyMessage={
-              hasActiveFilters
-                ? 'No attention items match the selected filters.'
-                : undefined
-            }
-            onViewAll={onViewAllAttention}
-            onSelectItem={onSelectAttentionItem}
-          />
+          {groupBy === 'Priority' ? (
+            <>
+              <AttentionBox
+                items={filteredItems}
+                today={workItems.today}
+                emptyMessage={
+                  hasActiveFilters
+                    ? 'No attention items match the selected filters.'
+                    : undefined
+                }
+                onViewAll={onViewAllAttention}
+                onSelectItem={onSelectAttentionItem}
+              />
 
-          <InProgressBox
-            items={filteredItems}
-            today={workItems.today}
-            emptyMessage={
-              hasActiveFilters
-                ? 'No in-progress items match the selected filters.'
-                : undefined
-            }
-            onViewAll={onViewAllInProgress}
-            onSelectItem={onSelectInProgressItem}
-          />
+              <InProgressBox
+                items={filteredItems}
+                today={workItems.today}
+                emptyMessage={
+                  hasActiveFilters
+                    ? 'No in-progress items match the selected filters.'
+                    : undefined
+                }
+                onViewAll={onViewAllInProgress}
+                onSelectItem={onSelectInProgressItem}
+              />
 
-          <OnTrackBox
-            items={filteredItems}
-            today={workItems.today}
-            emptyMessage={
-              hasActiveFilters
-                ? 'No on-track items match the selected filters.'
-                : undefined
-            }
-            onViewAll={onViewAllOnTrack}
-            onSelectItem={onSelectOnTrackItem}
-          />
+              <OnTrackBox
+                items={filteredItems}
+                today={workItems.today}
+                emptyMessage={
+                  hasActiveFilters
+                    ? 'No on-track items match the selected filters.'
+                    : undefined
+                }
+                onViewAll={onViewAllOnTrack}
+                onSelectItem={onSelectOnTrackItem}
+              />
 
-          {!hideDone && (
-            <CompletedBox
+              {!hideDone && (
+                <CompletedBox
+                  items={filteredItems}
+                  today={workItems.today}
+                  emptyMessage={
+                    hasActiveFilters
+                      ? 'No completed items match the selected filters.'
+                      : undefined
+                  }
+                  onViewAll={onViewAllCompleted}
+                  onSelectItem={onSelectCompletedItem}
+                />
+              )}
+            </>
+          ) : (
+            <GroupedWorkBoxes
               items={filteredItems}
               today={workItems.today}
-              emptyMessage={
-                hasActiveFilters
-                  ? 'No completed items match the selected filters.'
-                  : undefined
-              }
-              onViewAll={onViewAllCompleted}
-              onSelectItem={onSelectCompletedItem}
+              groupBy={groupBy}
+              hideDone={hideDone}
             />
           )}
         </section>
