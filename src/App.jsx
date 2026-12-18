@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import workItems from '../data/work-items.json';
+import peopleAndClients from '../data/people-and-clients.json';
 import Sidebar from './components/sidebar/Sidebar';
 import Body from './components/body/Body';
 import AttentionPage from './components/attention-box/AttentionPage';
@@ -6,6 +8,11 @@ import InProgressPage from './components/in-progress-box/InProgressPage';
 import OnTrackPage from './components/on-track-box/OnTrackPage';
 import CompletedPage from './components/completed-box/CompletedPage';
 import OverviewPage from './components/overview/OverviewPage';
+import { MenuIcon } from './icons/icons';
+import {
+  INTERNAL_NAV_LINKS,
+  getNavScopedData,
+} from './utils/attentionUtils';
 
 const getPageFromHash = () => {
   if (window.location.hash === '#needs-attention') return 'needs-attention';
@@ -21,6 +28,7 @@ const App = () => {
   const [selectedClient, setSelectedClient] = useState(null);
   const [activePage, setActivePage] = useState(getPageFromHash);
   const [focusedItem, setFocusedItem] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -42,11 +50,19 @@ const App = () => {
   };
 
   const handleSelectNav = (label) => {
+    if (INTERNAL_NAV_LINKS.includes(label)) return;
     setActiveNav(label);
+    setSelectedClient(null);
     setFocusedItem(null);
     setActivePage('main');
     clearHash();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const navScoped = useMemo(
+    () => getNavScopedData(workItems.items, activeNav, peopleAndClients),
+    [activeNav]
+  );
 
   const handleOpenSubPage = (page, hash, item = null) => {
     setFocusedItem(item);
@@ -73,25 +89,52 @@ const App = () => {
   };
 
   return (
-    <div className="d-flex w-100 min-vh-100">
-      <Sidebar activeItem={activeNav} onSelect={handleSelectNav} />
+    <div className="d-flex flex-column flex-lg-row w-100 min-vh-100">
+      <header className="mobile-topbar d-lg-none">
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen(true)}
+        >
+          <MenuIcon />
+        </button>
+        <span className="mobile-topbar__brand">Workspace</span>
+        <span className="mobile-topbar__pill text-truncate">{activeNav}</span>
+      </header>
+
+      <Sidebar
+        activeItem={activeNav}
+        onSelect={handleSelectNav}
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
       {activePage === 'needs-attention' ? (
         <AttentionPage
+          items={navScoped.items}
+          backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
         />
       ) : activePage === 'in-progress' ? (
         <InProgressPage
+          items={navScoped.items}
+          backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
         />
       ) : activePage === 'on-track' ? (
         <OnTrackPage
+          items={navScoped.items}
+          backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
         />
       ) : activePage === 'completed' ? (
         <CompletedPage
+          items={navScoped.items}
+          backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
         />

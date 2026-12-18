@@ -32,7 +32,7 @@ const InProgressBox = ({
 
   return (
     <section className="attention-box in-progress-box my-3" aria-label="In Progress">
-      <div className="attention-box__header in-progress-box__header">
+      <div className="attention-box__header px-3 py-2 px-md-4 py-md-3 in-progress-box__header">
         <div className="attention-box__title-group">
           <PauseCircleIcon />
           <h2 className="attention-box__title in-progress-box__title">

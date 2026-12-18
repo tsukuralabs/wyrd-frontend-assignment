@@ -73,7 +73,7 @@ const ClientWorkloadOverview = ({
 
   return (
     <section
-      className="workload-card my-3"
+      className="workload-card p-3 p-lg-4 my-3"
       aria-label="Client Workload Overview"
     >
       {/* Header Row */}
@@ -87,12 +87,24 @@ const ClientWorkloadOverview = ({
       </div>
 
       {/* Clients Grid */}
-      <div className="row g-0 workload-grid">
-        {clients.map((client) => (
+      <div className="row g-2 g-lg-0 workload-grid">
+        {clients.map((client, index) => (
           <div
             key={client.name}
-            className="col-12 col-sm-6 col-lg workload-col"
+            className={`col-12 col-sm-6 col-lg workload-col ${
+              index === 0
+                ? 'pe-lg-2'
+                : index === clients.length - 1
+                  ? 'ps-lg-2'
+                  : 'px-lg-2'
+            }`}
           >
+            {index < clients.length - 1 && (
+              <span
+                className="d-none d-lg-block workload-divider"
+                aria-hidden="true"
+              />
+            )}
             <button
               type="button"
               className={`workload-item w-100 text-start ${

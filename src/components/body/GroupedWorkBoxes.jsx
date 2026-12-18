@@ -111,7 +111,7 @@ const GroupedWorkBoxes = ({
             className={`attention-box ${tone.boxClass} my-3`}
             aria-label={`${group.title} (${group.items.length})`}
           >
-            <div className={`attention-box__header ${tone.headerClass}`}>
+            <div className={`attention-box__header px-3 py-2 px-md-4 py-md-3 ${tone.headerClass}`}>
               <div className="attention-box__title-group">
                 {tone.icon}
                 <h2 className={`attention-box__title ${tone.titleClass}`}>

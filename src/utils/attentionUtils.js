@@ -400,6 +400,53 @@ export function buildWorkGroups(
   return [];
 }
 
+export const INTERNAL_NAV_LINKS = ['Admin', 'Hiring'];
+
+export const PRODUCTION_STAGE_TYPES = {
+  Shoots: ['Shoot Prep', 'Storyboard', 'Script'],
+  Post: ['Offline Cut', 'Online Cut', 'Edit Feedback', 'Colour Grade', 'Sound Mix'],
+  Deliveries: ['Final Delivery', 'Thumbnail', 'Caption Copy'],
+};
+
+/**
+ * Returns the work items, eyebrow, and subtitle metadata for a sidebar navigation item.
+ */
+export function getNavScopedData(
+  items = [],
+  activeNav = 'All work',
+  peopleData = {}
+) {
+  const clientMeta = (peopleData?.clients ?? []).find(
+    (client) => client.name === activeNav
+  );
+
+  if (clientMeta) {
+    return {
+      scopeType: 'client',
+      eyebrow: 'Client',
+      subtitle: clientMeta.brands?.join(' · ') || '',
+      items: items.filter((item) => item.client === clientMeta.name),
+    };
+  }
+
+  const stageTypes = PRODUCTION_STAGE_TYPES[activeNav];
+  if (stageTypes) {
+    return {
+      scopeType: 'stage',
+      eyebrow: 'Production',
+      subtitle: stageTypes.join(' · '),
+      items: items.filter((item) => stageTypes.includes(item.type)),
+    };
+  }
+
+  return {
+    scopeType: 'all',
+    eyebrow: 'Production',
+    subtitle: '',
+    items,
+  };
+}
+
 /**
  * Resolves owner initials into readable "Name (Role)" strings from people-and-clients.json.
  */

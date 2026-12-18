@@ -72,8 +72,11 @@ const ThemedSelect = ({
         <ul
           role="listbox"
           aria-label={ariaLabel}
-          className={`themed-select__menu ${
-            align === 'right' ? 'themed-select__menu--right' : ''
+          data-bs-popper="static"
+          className={`dropdown-menu show themed-select__menu ${
+            align === 'right'
+              ? 'dropdown-menu-start dropdown-menu-sm-end'
+              : 'dropdown-menu-start'
           } ${fullWidth ? 'w-100' : ''}`}
         >
           {options.map((opt) => {

@@ -1,5 +1,5 @@
 .body-surface {
-  background-color: #faf7f0;
+  background-color: var(--body-surface);
   min-height: 100vh;
 }
 
@@ -7,28 +7,20 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: #8c857b;
+  color: var(--ink-eyebrow);
   margin-bottom: 0.15rem;
 }
 
 .body-title {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.15rem;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
   font-weight: 400;
-  color: #1c1917;
+  color: var(--ink-strong);
   line-height: 1.15;
 }
 
-.body-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 .body-search-slot {
-  width: 228px;
-  max-width: 100%;
+  min-width: 228px;
 }
 
 .body-pill-control {
@@ -36,10 +28,10 @@
   align-items: center;
   height: 36px;
   border-radius: 999px;
-  background-color: #fcfaf5;
-  border: 1px solid #e0dad0;
-  box-shadow: 0 1px 2px rgba(35, 33, 28, 0.03);
-  color: #23211c;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-control);
+  box-shadow: var(--shadow-control);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
@@ -51,13 +43,13 @@
 }
 
 .body-pill-control:hover {
-  background-color: #f4efe6;
-  border-color: #cfc8ba;
-  color: #1c1917;
+  background-color: var(--pill-hover-bg);
+  border-color: var(--border-control-hover);
+  color: var(--ink-strong);
 }
 
 .body-pill-control:focus-visible {
-  outline: 2px solid rgba(35, 33, 28, 0.25);
+  outline: 2px solid var(--focus-ink-ring);
   outline-offset: 2px;
 }
 
@@ -67,18 +59,15 @@
 }
 
 .body-group-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
   z-index: 40;
   list-style: none;
-  margin: 0;
+  margin-top: 6px !important;
   padding: 4px;
   min-width: 155px;
   border-radius: 12px;
-  border: 1px solid #e0dad0;
-  background-color: #fcfaf5;
-  box-shadow: 0 8px 20px rgba(35, 33, 28, 0.08);
+  border: 1px solid var(--border-control);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-menu);
 }
 
 .body-group-item {
@@ -92,21 +81,21 @@
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 400;
-  color: #23211c;
+  color: var(--ink);
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .body-group-item:hover,
 .body-group-item:focus-visible {
-  background-color: #f1ece1;
-  color: #23211c;
+  background-color: var(--menu-hover-bg);
+  color: var(--ink);
   outline: none;
 }
 
 .body-group-item.is-selected {
-  background-color: #dfe4d4;
-  color: #1f3323;
+  background-color: var(--green-active-bg);
+  color: var(--green-active-ink);
   font-weight: 500;
 }
 
@@ -124,7 +113,7 @@
   margin: 0;
   border: none;
   border-radius: 999px;
-  background-color: #c8c1b4;
+  background-color: var(--switch-off-bg);
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.18s ease;
@@ -138,13 +127,13 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  background-color: var(--pure-white);
+  box-shadow: var(--shadow-switch-thumb);
   transition: transform 0.18s ease;
 }
 
 .body-toggle-switch:checked {
-  background-color: #3d6c47;
+  background-color: var(--green-switch-on);
 }
 
 .body-toggle-switch:checked::after {
@@ -152,6 +141,6 @@
 }
 
 .body-toggle-switch:focus-visible {
-  outline: 2px solid rgba(61, 108, 71, 0.4);
+  outline: 2px solid var(--focus-switch-ring);
   outline-offset: 2px;
 }

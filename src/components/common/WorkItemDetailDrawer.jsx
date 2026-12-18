@@ -22,7 +22,7 @@ const WorkItemDetailDrawer = ({
   const dayDiff = getDayDiff(item.due, today);
 
   return (
-    <div className="attention-detail-drawer mb-3">
+    <div className="attention-detail-drawer p-3 px-md-4 py-md-3 mb-3">
       <div className="d-flex justify-content-between align-items-start gap-3">
         <div>
           <div className="d-flex flex-wrap align-items-center gap-2 mb-1">

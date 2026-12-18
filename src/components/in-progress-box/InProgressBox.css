@@ -1,10 +1,10 @@
 .in-progress-box {
-  border-color: #f0dfc0;
+  border-color: var(--in-progress-box-border);
 }
 
 .in-progress-box__header {
-  background-color: #fdf0d8;
-  border-bottom-color: #f2e0be;
+  background-color: var(--in-progress-header-bg);
+  border-bottom-color: var(--in-progress-header-border);
 }
 
 .in-progress-box__icon {
@@ -14,21 +14,21 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #d68a27;
-  color: #ffffff;
+  background-color: var(--warning-icon-bg);
+  color: var(--pure-white);
   flex-shrink: 0;
 }
 
 .in-progress-box__title {
-  color: #8f5612;
+  color: var(--warning-title);
 }
 
 .in-progress-box__view-all:hover {
-  color: #8f5612;
+  color: var(--warning-title);
 }
 
 .in-progress-page-tab.is-active {
-  background-color: #fdf0d8;
-  border-color: #dfb979;
-  color: #8f5612;
+  background-color: var(--in-progress-header-bg);
+  border-color: var(--in-progress-tab-border);
+  color: var(--warning-title);
 }

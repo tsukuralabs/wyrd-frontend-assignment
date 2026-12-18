@@ -15,6 +15,7 @@ import { StrokeChevronDownIcon } from '../../icons/icons';
 import {
   filterMainWorkItems,
   getDoneItems,
+  getNavScopedData,
 } from '../../utils/attentionUtils';
 import './Body.css';
 
@@ -56,9 +57,24 @@ const Body = ({
     priority: 'All',
   });
 
+  const navScoped = useMemo(
+    () => getNavScopedData(workItems.items, activeNav, peopleAndClients),
+    [activeNav]
+  );
+
+  useEffect(() => {
+    setStatusFilter('all');
+    setOwnerFilter('All');
+    setQuickFilter(null);
+    setSelectedItem(null);
+    setMoreFilters({ type: 'All', brand: 'All', priority: 'All' });
+  }, [activeNav]);
+
   const { clientNames, ownerInitials, itemTypes, brandNames } = useMemo(() => {
-    const activeClients = selectedClient
-      ? peopleAndClients.clients.filter((c) => c.name === selectedClient)
+    const activeClientName =
+      navScoped.scopeType === 'client' ? activeNav : selectedClient;
+    const activeClients = activeClientName
+      ? peopleAndClients.clients.filter((c) => c.name === activeClientName)
       : peopleAndClients.clients;
 
     return {
@@ -66,22 +82,32 @@ const Body = ({
       ownerInitials: peopleAndClients.people.map((p) => p.initials),
       brandNames: activeClients.flatMap((c) => c.brands),
       itemTypes: Array.from(
-        new Set(workItems.items.map((item) => item.type).filter(Boolean))
+        new Set(navScoped.items.map((item) => item.type).filter(Boolean))
       ),
     };
-  }, [selectedClient]);
+  }, [navScoped, activeNav, selectedClient]);
 
   const pillScopedItems = useMemo(
     () =>
-      filterMainWorkItems(workItems.items, workItems.today, {
+      filterMainWorkItems(navScoped.items, workItems.today, {
         status: statusFilter,
-        client: selectedClient ?? 'All',
+        client:
+          navScoped.scopeType === 'client'
+            ? activeNav
+            : selectedClient ?? 'All',
         owner: ownerFilter,
         type: moreFilters.type,
         brand: moreFilters.brand,
         priority: moreFilters.priority,
       }),
-    [statusFilter, selectedClient, ownerFilter, moreFilters]
+    [
+      navScoped,
+      activeNav,
+      statusFilter,
+      selectedClient,
+      ownerFilter,
+      moreFilters,
+    ]
   );
 
   const filteredItems = useMemo(
@@ -139,18 +165,23 @@ const Body = ({
   }, [groupMenuOpen]);
 
   return (
-    <main className="main flex-grow-1 body-surface px-4 py-4">
+    <main className="main flex-grow-1 body-surface p-3 p-md-4 p-lg-5">
       <div className="container-fluid p-0">
-        <header className="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3">
+        <header className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-3 pb-3">
           {/* Left: Eyebrow + Title */}
           <div>
-            <div className="body-eyebrow text-uppercase">Production</div>
+            <div className="body-eyebrow text-uppercase">
+              {navScoped.eyebrow}
+            </div>
             <h1 className="body-title text-start m-0">{activeNav}</h1>
+            {navScoped.subtitle && (
+              <p className="subtitle mb-0 mt-1">{navScoped.subtitle}</p>
+            )}
           </div>
 
           {/* Right: Search + Group Dropdown + Hide Done Toggle */}
-          <div className="body-controls">
-            <div className="body-search-slot">
+          <div className="row g-2 align-items-center">
+            <div className="col-12 col-md-auto body-search-slot">
               <Search
                 onSelect={(item, category) =>
                   setSelectedItem({ item, category })
@@ -159,7 +190,7 @@ const Body = ({
             </div>
 
             {/* Group By Dropdown */}
-            <div ref={groupMenuRef} className="position-relative">
+            <div ref={groupMenuRef} className="col-auto position-relative">
               <button
                 type="button"
                 className="body-pill-control body-group-btn"
@@ -172,7 +203,11 @@ const Body = ({
               </button>
 
               {groupMenuOpen && (
-                <ul className="body-group-menu" role="menu">
+                <ul
+                  className="dropdown-menu dropdown-menu-start dropdown-menu-md-end show body-group-menu"
+                  data-bs-popper="static"
+                  role="menu"
+                >
                   {GROUP_OPTIONS.map((option) => (
                     <li key={option} role="none">
                       <button
@@ -196,20 +231,22 @@ const Body = ({
             </div>
 
             {/* Hide Done Toggle Pill */}
-            <label
-              htmlFor="hideDoneSwitch"
-              className="body-pill-control body-done-pill"
-            >
-              <input
-                id="hideDoneSwitch"
-                className="body-toggle-switch"
-                type="checkbox"
-                role="switch"
-                checked={hideDone}
-                onChange={(e) => setHideDone(e.target.checked)}
-              />
-              <span>Hide Done ({doneCount})</span>
-            </label>
+            <div className="col-auto">
+              <label
+                htmlFor="hideDoneSwitch"
+                className="body-pill-control body-done-pill"
+              >
+                <input
+                  id="hideDoneSwitch"
+                  className="body-toggle-switch"
+                  type="checkbox"
+                  role="switch"
+                  checked={hideDone}
+                  onChange={(e) => setHideDone(e.target.checked)}
+                />
+                <span>Hide Done ({doneCount})</span>
+              </label>
+            </div>
           </div>
         </header>
 
@@ -232,12 +269,16 @@ const Body = ({
             </div>
           )}
 
-          <ClientWorkloadOverview
-            selectedClient={selectedClient}
-            onSelectClient={(clientName) =>
-              setSelectedClient(selectedClient === clientName ? null : clientName)
-            }
-          />
+          {navScoped.scopeType !== 'client' && (
+            <ClientWorkloadOverview
+              items={navScoped.items}
+              today={workItems.today}
+              selectedClient={selectedClient}
+              onSelectClient={(clientName) =>
+                setSelectedClient(selectedClient === clientName ? null : clientName)
+              }
+            />
+          )}
 
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 my-3">
             <div className="d-flex flex-wrap align-items-center gap-2">
@@ -247,6 +288,7 @@ const Body = ({
                 owner={ownerFilter}
                 clients={clientNames}
                 owners={ownerInitials}
+                showClientFilter={navScoped.scopeType !== 'client'}
                 onStatusChange={setStatusFilter}
                 onClientChange={(client) => {
                   const nextClient = client === 'All' ? null : client;

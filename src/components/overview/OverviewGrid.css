@@ -10,7 +10,7 @@
 
 .overview-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .overview-card:hover .overview-card__arrow {
@@ -19,50 +19,50 @@
 
 /* Danger (Overdue & Urgent / High) */
 .overview-card--danger {
-  background-color: #fcede9;
-  border-color: #f3d7d1;
-  border-top-color: #c83e2b;
+  background-color: var(--danger-card-bg);
+  border-color: var(--danger-card-border);
+  border-top-color: var(--danger-accent);
 }
 
 .overview-card--danger .overview-card__icon {
-  color: #c83e2b;
+  color: var(--danger-accent);
 }
 
 .overview-card--danger .overview-card__arrow {
-  background-color: rgba(200, 62, 43, 0.1);
-  color: #3a2320;
+  background-color: var(--danger-arrow-bg);
+  color: var(--danger-arrow-ink);
 }
 
 /* Warning (Blocked) */
 .overview-card--warning {
-  background-color: #fdf3dc;
-  border-color: #f1dfba;
-  border-top-color: #d4891c;
+  background-color: var(--warning-card-bg);
+  border-color: var(--warning-card-border);
+  border-top-color: var(--warning-accent);
 }
 
 .overview-card--warning .overview-card__icon {
-  color: #d4891c;
+  color: var(--warning-accent);
 }
 
 .overview-card--warning .overview-card__arrow {
-  background-color: rgba(212, 137, 28, 0.12);
-  color: #3d2e16;
+  background-color: var(--warning-arrow-bg);
+  color: var(--warning-arrow-ink);
 }
 
 /* Success (In Progress) */
 .overview-card--success {
-  background-color: #eef3e8;
-  border-color: #dbe4d2;
-  border-top-color: #46784c;
+  background-color: var(--green-selected-bg);
+  border-color: var(--green-card-border);
+  border-top-color: var(--green-card-top);
 }
 
 .overview-card--success .overview-card__icon {
-  color: #46784c;
+  color: var(--green-card-top);
 }
 
 .overview-card--success .overview-card__arrow {
-  background-color: rgba(70, 120, 76, 0.11);
-  color: #1f3322;
+  background-color: var(--success-arrow-bg);
+  color: var(--green-selected-ink);
 }
 
 /* Typography & Arrow */
@@ -70,20 +70,20 @@
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.05;
-  color: #1c1917;
+  color: var(--ink-strong);
   margin-bottom: 0.2rem;
 }
 
 .overview-card__title {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #1c1917;
+  color: var(--ink-strong);
   line-height: 1.25;
 }
 
 .overview-card__subtitle {
   font-size: 0.78rem;
-  color: #6b655e;
+  color: var(--ink-muted-slate);
   margin-top: 0.1rem;
 }
 

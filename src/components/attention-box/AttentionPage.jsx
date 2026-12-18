@@ -22,6 +22,7 @@ const AttentionPage = ({
   today = workItems.today,
   peopleData = peopleAndClients,
   initialSelectedItem = null,
+  backLabel = 'Back to All work',
   onBack,
 }) => {
   const [reasonFilter, setReasonFilter] = useState('all');
@@ -118,7 +119,7 @@ const AttentionPage = ({
   ];
 
   return (
-    <main className="main flex-grow-1 body-surface px-4 py-4">
+    <main className="main flex-grow-1 body-surface p-3 p-md-4 p-lg-5">
       <div className="container-fluid p-0">
         <div className="mb-3">
           <button
@@ -127,7 +128,7 @@ const AttentionPage = ({
             onClick={() => onBack?.()}
           >
             <BackArrowIcon />
-            <span>Back to All work</span>
+            <span>{backLabel}</span>
           </button>
         </div>
 
@@ -208,7 +209,7 @@ const AttentionPage = ({
 
         {/* Full Needs Attention Table */}
         <section className="attention-box" aria-label="All Needs Attention items">
-          <div className="attention-box__header">
+          <div className="attention-box__header px-3 py-2 px-md-4 py-md-3">
             <div className="attention-box__title-group">
               <span className="attention-box__indicator" aria-hidden="true">
                 <span className="attention-box__indicator-dot" />
@@ -217,7 +218,7 @@ const AttentionPage = ({
               <span className="attention-box__count">({filteredItems.length})</span>
             </div>
 
-            <span className="small text-muted">
+            <span className="small text-muted d-none d-sm-inline">
               Click any row to inspect owner &amp; client details
             </span>
           </div>

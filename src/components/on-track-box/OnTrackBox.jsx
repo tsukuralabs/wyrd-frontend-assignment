@@ -35,7 +35,7 @@ const OnTrackBox = ({
 
   return (
     <section className="attention-box on-track-box my-3" aria-label="On Track">
-      <div className="attention-box__header on-track-box__header">
+      <div className="attention-box__header px-3 py-2 px-md-4 py-md-3 on-track-box__header">
         <div className="attention-box__title-group">
           <CheckCircleIcon />
           <h2 className="attention-box__title on-track-box__title">On Track</h2>

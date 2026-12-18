@@ -1,10 +1,10 @@
 .completed-box {
-  border-color: #e2dfd5;
+  border-color: var(--completed-border);
 }
 
 .completed-box__header {
-  background-color: #f2f0e8;
-  border-bottom-color: #e4e1d6;
+  background-color: var(--completed-header-bg);
+  border-bottom-color: var(--completed-header-border);
 }
 
 .completed-box__icon {
@@ -14,21 +14,21 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #6b7768;
-  color: #ffffff;
+  background-color: var(--completed-icon-bg);
+  color: var(--pure-white);
   flex-shrink: 0;
 }
 
 .completed-box__title {
-  color: #465043;
+  color: var(--completed-title);
 }
 
 .completed-box__view-all:hover {
-  color: #465043;
+  color: var(--completed-title);
 }
 
 .completed-page-tab.is-active {
-  background-color: #f2f0e8;
-  border-color: #b4bab0;
-  color: #3f473c;
+  background-color: var(--completed-header-bg);
+  border-color: var(--completed-tab-border);
+  color: var(--completed-tab-ink);
 }

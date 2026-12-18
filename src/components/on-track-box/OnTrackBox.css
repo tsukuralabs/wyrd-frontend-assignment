@@ -1,10 +1,10 @@
 .on-track-box {
-  border-color: #dce5d6;
+  border-color: var(--on-track-border);
 }
 
 .on-track-box__header {
-  background-color: #ecf2e6;
-  border-bottom-color: #dde6d5;
+  background-color: var(--on-track-header-bg);
+  border-bottom-color: var(--on-track-header-border);
 }
 
 .on-track-box__icon {
@@ -14,21 +14,21 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #427345;
-  color: #ffffff;
+  background-color: var(--on-track-icon-bg);
+  color: var(--pure-white);
   flex-shrink: 0;
 }
 
 .on-track-box__title {
-  color: #3a633d;
+  color: var(--on-track-title);
 }
 
 .on-track-box__view-all:hover {
-  color: #3a633d;
+  color: var(--on-track-title);
 }
 
 .on-track-page-tab.is-active {
-  background-color: #ecf2e6;
-  border-color: #9bb895;
-  color: #3a633d;
+  background-color: var(--on-track-header-bg);
+  border-color: var(--on-track-tab-border);
+  color: var(--on-track-title);
 }

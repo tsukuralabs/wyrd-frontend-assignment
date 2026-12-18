@@ -34,7 +34,7 @@ const AttentionBox = ({
 
   return (
     <section className="attention-box my-3" aria-label="Needs Attention">
-      <div className="attention-box__header">
+      <div className="attention-box__header px-3 py-2 px-md-4 py-md-3">
         <div className="attention-box__title-group">
           <span className="attention-box__indicator" aria-hidden="true">
             <span className="attention-box__indicator-dot" />

@@ -1,19 +1,19 @@
 .attention-box {
-  background-color: #fdfbf7;
-  border: 1px solid #eed9d6;
+  background-color: var(--box-bg);
+  border: 1px solid var(--attention-box-border);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(35, 33, 28, 0.04);
+  box-shadow: var(--shadow-box);
 }
 
 .attention-box__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 22px;
-  background-color: #faeeec;
-  border-bottom: 1px solid #f2dedb;
+  background-color: var(--attention-header-bg);
+  border-bottom: 1px solid var(--attention-header-border);
 }
 
 .attention-box__title-group {
@@ -30,7 +30,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: rgba(185, 56, 41, 0.14);
+  background-color: var(--danger-icon-halo);
   flex-shrink: 0;
 }
 
@@ -38,21 +38,21 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: #b93829;
+  background-color: var(--danger-strong);
 }
 
 .attention-box__title {
   margin: 0;
   font-size: 0.96rem;
   font-weight: 600;
-  color: #9e3226;
+  color: var(--danger-title);
   letter-spacing: -0.01em;
 }
 
 .attention-box__count {
   font-size: 0.88rem;
   font-weight: 400;
-  color: #6b655e;
+  color: var(--ink-muted-slate);
 }
 
 .attention-box__view-all {
@@ -62,7 +62,7 @@
   padding: 4px 2px;
   border: none;
   background: transparent;
-  color: #23211c;
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
@@ -70,7 +70,7 @@
 }
 
 .attention-box__view-all:hover {
-  color: #9e3226;
+  color: var(--danger-title);
 }
 
 .attention-box__view-all-arrow {
@@ -95,9 +95,9 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8f8a7d;
-  border-bottom: 1px solid #f0ebe2;
-  background-color: #fdfbf7;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-table-head);
+  background-color: var(--box-bg);
   white-space: nowrap;
   text-align: left;
 }
@@ -115,9 +115,9 @@
 
 .attention-table tbody td {
   padding: 13px 14px;
-  border-bottom: 1px solid #f3efe7;
+  border-bottom: 1px solid var(--border-table-row);
   vertical-align: middle;
-  background-color: #fdfbf7;
+  background-color: var(--box-bg);
   transition: background-color 0.12s ease;
 }
 
@@ -130,26 +130,26 @@
 }
 
 .attention-table tbody tr:hover td {
-  background-color: #f8f3ea;
+  background-color: var(--box-row-hover-bg);
 }
 
 .attention-cell-id {
   font-family: var(--mono);
   font-size: 12px;
-  color: #9c9689;
+  color: var(--ink-code-id);
   white-space: nowrap;
 }
 
 .attention-cell-title {
   font-size: 13.5px;
   font-weight: 400;
-  color: #23211c;
+  color: var(--ink);
   min-width: 220px;
 }
 
 .attention-cell-meta {
   font-size: 13px;
-  color: #4f4a42;
+  color: var(--ink-meta);
   white-space: nowrap;
 }
 
@@ -168,28 +168,28 @@
 }
 
 .attention-status-pill--blocked {
-  background-color: #edc88c;
-  color: #754a10;
+  background-color: var(--pill-blocked-bg);
+  color: var(--pill-blocked-ink);
 }
 
 .attention-status-pill--client_review {
-  background-color: #f6e6c9;
-  color: #705121;
+  background-color: var(--pill-review-bg);
+  color: var(--pill-review-ink);
 }
 
 .attention-status-pill--in_progress {
-  background-color: #dfecd5;
-  color: #3a5f35;
+  background-color: var(--pill-in-progress-bg);
+  color: var(--pill-in-progress-ink);
 }
 
 .attention-status-pill--todo {
-  background-color: #ece8dd;
-  color: #57534a;
+  background-color: var(--pill-todo-bg);
+  color: var(--pill-todo-ink);
 }
 
 .attention-status-pill--done {
-  background-color: #e4ece1;
-  color: #476842;
+  background-color: var(--pill-done-bg);
+  color: var(--pill-done-ink);
 }
 
 /* Priority Cell */
@@ -199,20 +199,20 @@
 }
 
 .attention-priority--normal {
-  color: #3f3b34;
+  color: var(--ink-dark-muted);
 }
 
 .attention-priority--high {
-  color: #23211c;
+  color: var(--ink);
   font-weight: 500;
 }
 
 .attention-priority--low {
-  color: #8f8a7d;
+  color: var(--muted);
 }
 
 .attention-priority--urgent {
-  color: #b93829;
+  color: var(--danger-strong);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -221,7 +221,7 @@
 
 .attention-cell-owners {
   font-size: 13px;
-  color: #3f3b34;
+  color: var(--ink-dark-muted);
   white-space: nowrap;
 }
 
@@ -232,11 +232,11 @@
 }
 
 .attention-cell-due.is-overdue {
-  color: #b93829;
+  color: var(--danger-strong);
 }
 
 .attention-cell-due.is-upcoming {
-  color: #57534a;
+  color: var(--ink-soft);
 }
 
 .attention-reason-badges {
@@ -257,26 +257,26 @@
 }
 
 .attention-reason-tag--overdue {
-  background-color: #fcede9;
-  color: #a33227;
+  background-color: var(--danger-card-bg);
+  color: var(--danger-tag-ink);
 }
 
 .attention-reason-tag--blocked {
-  background-color: #fdf3dc;
-  color: #8a560b;
+  background-color: var(--warning-card-bg);
+  color: var(--warning-active-ink);
 }
 
 .attention-reason-tag--urgent {
-  background-color: #f9e3e0;
-  color: #9e3226;
+  background-color: var(--attention-tag-urgent-bg);
+  color: var(--danger-title);
 }
 
 .attention-empty-state {
   padding: 32px 22px;
   text-align: center;
-  color: #6b655e;
+  color: var(--ink-muted-slate);
   font-size: 13.5px;
-  background-color: #fdfbf7;
+  background-color: var(--box-bg);
 }
 
 /* View All Page */
@@ -286,9 +286,9 @@
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid #e0dad0;
-  background-color: #fcfaf5;
-  color: #23211c;
+  border: 1px solid var(--border-control);
+  background-color: var(--card-bg);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -296,8 +296,8 @@
 }
 
 .attention-page-back:hover {
-  background-color: #f4efe6;
-  border-color: #cfc8ba;
+  background-color: var(--pill-hover-bg);
+  border-color: var(--border-control-hover);
 }
 
 .attention-page-tab {
@@ -307,9 +307,9 @@
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid #e4ddd1;
-  background-color: #fcfaf5;
-  color: #4f4a42;
+  border: 1px solid var(--border-divider);
+  background-color: var(--card-bg);
+  color: var(--ink-meta);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -317,19 +317,69 @@
 }
 
 .attention-page-tab:hover {
-  background-color: #f4efe6;
-  color: #23211c;
+  background-color: var(--pill-hover-bg);
+  color: var(--ink);
 }
 
 .attention-page-tab.is-active {
-  background-color: #faeeec;
-  border-color: #d99f98;
-  color: #9e3226;
+  background-color: var(--attention-header-bg);
+  border-color: var(--attention-tab-border);
+  color: var(--danger-title);
 }
 
 .attention-detail-drawer {
-  background-color: #fcfaf5;
-  border: 1px solid #e6dfd3;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-card-alt);
   border-radius: 14px;
-  padding: 18px 22px;
+}
+
+/* Mobile Stacked Card List (hidden >= md via Bootstrap d-md-none) */
+.attention-mobile-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.attention-mobile-card {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-table-row);
+  background-color: var(--box-bg);
+  transition: background-color 0.12s ease;
+}
+
+.attention-mobile-card:last-child {
+  border-bottom: none;
+}
+
+.attention-mobile-card--interactive {
+  cursor: pointer;
+}
+
+.attention-mobile-card:hover {
+  background-color: var(--box-row-hover-bg);
+}
+
+.attention-mobile-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.attention-mobile-card__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.attention-mobile-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
 }

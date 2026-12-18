@@ -79,7 +79,10 @@ const FiltersMenu = ({
       </button>
 
       {open && (
-        <div className="p-3 more-filters-popover">
+        <div
+          className="dropdown-menu dropdown-menu-start dropdown-menu-md-end show p-3 more-filters-popover"
+          data-bs-popper="static"
+        >
           <div className="mb-2">
             <label className="more-filters-label">Type</label>
             <ThemedSelect

@@ -6,10 +6,10 @@
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
-  color: #23211c;
-  background-color: #fcfaf5;
-  border: 1px solid #e0dad0;
-  box-shadow: 0 1px 2px rgba(35, 33, 28, 0.03);
+  color: var(--ink);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-control);
+  box-shadow: var(--shadow-control);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -29,26 +29,26 @@
 }
 
 .themed-select__trigger:hover {
-  background-color: #f4efe6;
-  border-color: #cfc8ba;
-  color: #1c1917;
+  background-color: var(--pill-hover-bg);
+  border-color: var(--border-control-hover);
+  color: var(--ink-strong);
 }
 
 .themed-select__trigger:focus-visible {
-  outline: 2px solid rgba(63, 110, 73, 0.35);
+  outline: 2px solid var(--focus-green-ring);
   outline-offset: 2px;
 }
 
 .themed-select__trigger--pill.is-filtered {
-  border-color: #3f6e49;
-  background-color: #eef3e8;
-  color: #1f3322;
+  border-color: var(--green-primary);
+  background-color: var(--green-selected-bg);
+  color: var(--green-selected-ink);
 }
 
 .themed-select__chevron {
   display: inline-flex;
   align-items: center;
-  color: #6b655e;
+  color: var(--ink-muted-slate);
   flex-shrink: 0;
   transition: transform 0.15s ease;
 }
@@ -58,25 +58,18 @@
 }
 
 .themed-select__menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
   z-index: 40;
   list-style: none;
-  margin: 0;
+  margin-top: 6px !important;
   padding: 4px;
   min-width: 175px;
+  max-width: calc(100vw - 32px);
   max-height: 240px;
   overflow-y: auto;
   border-radius: 12px;
-  border: 1px solid #e0dad0;
-  background-color: #fcfaf5;
-  box-shadow: 0 8px 20px rgba(35, 33, 28, 0.08);
-}
-
-.themed-select__menu--right {
-  left: auto;
-  right: 0;
+  border: 1px solid var(--border-control);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-menu);
 }
 
 .themed-select__item {
@@ -90,20 +83,20 @@
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 400;
-  color: #23211c;
+  color: var(--ink);
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .themed-select__item:hover,
 .themed-select__item:focus-visible {
-  background-color: #f1ece1;
-  color: #23211c;
+  background-color: var(--menu-hover-bg);
+  color: var(--ink);
   outline: none;
 }
 
 .themed-select__item.is-selected {
-  background-color: #dfe4d4;
-  color: #1f3323;
+  background-color: var(--green-active-bg);
+  color: var(--green-active-ink);
   font-weight: 500;
 }

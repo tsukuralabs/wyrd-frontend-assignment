@@ -3,40 +3,40 @@
   padding: 0 0.9rem;
   font-size: 0.84rem;
   font-weight: 500;
-  color: #292524;
-  background-color: #fcfaf5;
-  border: 1px solid #e6e0d5;
+  color: var(--ink-warm);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-soft);
   white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .filter-pill:hover {
-  background-color: #f4efe6;
-  border-color: #d6cfc2;
-  color: #1c1917;
+  background-color: var(--pill-hover-bg);
+  border-color: var(--border-soft-hover);
+  color: var(--ink-strong);
 }
 
 .filter-pill--primary {
-  background-color: #3f6e49 !important;
-  border-color: #3f6e49 !important;
-  color: #ffffff !important;
+  background-color: var(--green-primary) !important;
+  border-color: var(--green-primary) !important;
+  color: var(--pure-white) !important;
 }
 
 .filter-pill--primary:hover {
-  background-color: #345c3d !important;
-  border-color: #345c3d !important;
+  background-color: var(--green-primary-hover) !important;
+  border-color: var(--green-primary-hover) !important;
 }
 
 .filter-pill--selected {
-  border-color: #3f6e49;
-  background-color: #eef3e8;
-  color: #1f3322;
+  border-color: var(--green-primary);
+  background-color: var(--green-selected-bg);
+  color: var(--green-selected-ink);
 }
 
 /* Soft tinted quick pills */
 .filter-pill--tinted {
-  background-color: #f9f2ec;
-  border-color: #efe5dc;
+  background-color: var(--tinted-pill-bg);
+  border-color: var(--border-tinted-pill);
 }
 
 .filter-pill--tinted.is-active {
@@ -44,21 +44,21 @@
 }
 
 .filter-pill--danger.is-active {
-  background-color: #fcede9;
-  border-color: #c83e2b;
-  color: #8f2618;
+  background-color: var(--danger-card-bg);
+  border-color: var(--danger-accent);
+  color: var(--danger-active-ink);
 }
 
 .filter-pill--warning.is-active {
-  background-color: #fdf3dc;
-  border-color: #d4891c;
-  color: #8a560b;
+  background-color: var(--warning-card-bg);
+  border-color: var(--warning-accent);
+  color: var(--warning-active-ink);
 }
 
 .filter-pill--success.is-active {
-  background-color: #eef3e8;
-  border-color: #3f6e49;
-  color: #1f3322;
+  background-color: var(--green-selected-bg);
+  border-color: var(--green-primary);
+  color: var(--green-selected-ink);
 }
 
 /* Dots & Flame */
@@ -71,26 +71,26 @@
 }
 
 .quick-dot--danger {
-  background-color: #c83e2b;
+  background-color: var(--danger-accent);
 }
 
 .quick-dot--warning {
-  background-color: #d4891c;
+  background-color: var(--warning-accent);
 }
 
 .quick-dot--success {
-  background-color: #3f6e49;
+  background-color: var(--green-primary);
 }
 
 .quick-flame {
-  color: #c83e2b;
+  color: var(--danger-accent);
 }
 
 /* Divider & Menus */
 .filter-divider {
   width: 1px;
   height: 22px;
-  background-color: #e4ddd1;
+  background-color: var(--border-divider);
 }
 
 .filter-menu {
@@ -105,9 +105,9 @@
   max-height: 240px;
   overflow-y: auto;
   border-radius: 12px;
-  border: 1px solid #e0dad0;
-  background-color: #fcfaf5;
-  box-shadow: 0 8px 20px rgba(35, 33, 28, 0.08);
+  border: 1px solid var(--border-control);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-menu);
   font-size: 0.85rem;
 }
 
@@ -121,7 +121,7 @@
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 400;
-  color: #23211c;
+  color: var(--ink);
   background-color: transparent;
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
@@ -129,28 +129,25 @@
 
 .filter-menu__item:hover,
 .filter-menu__item:focus-visible {
-  background-color: #f1ece1;
-  color: #23211c;
+  background-color: var(--menu-hover-bg);
+  color: var(--ink);
   outline: none;
 }
 
 .filter-menu__item.is-selected {
-  background-color: #dfe4d4;
-  color: #1f3323;
+  background-color: var(--green-active-bg);
+  color: var(--green-active-ink);
   font-weight: 500;
 }
 
 .more-filters-popover {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  left: auto;
   z-index: 40;
-  width: 248px;
+  margin-top: 6px !important;
+  width: min(248px, calc(100vw - 32px));
   border-radius: 14px;
-  border: 1px solid #e0dad0;
-  background-color: #fcfaf5;
-  box-shadow: 0 10px 24px rgba(35, 33, 28, 0.09);
+  border: 1px solid var(--border-control);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-popover);
 }
 
 .more-filters-label {
@@ -159,16 +156,16 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7c766c;
+  color: var(--ink-label-muted);
   margin-bottom: 5px;
 }
 
 .more-filters-reset {
-  color: #6b655e !important;
+  color: var(--ink-muted-slate) !important;
   font-size: 13px;
   font-weight: 500;
 }
 
 .more-filters-reset:hover {
-  color: #23211c !important;
+  color: var(--ink) !important;
 }

@@ -17,6 +17,7 @@ const FilterButton = ({
   owner = 'All',
   clients = [],
   owners = [],
+  showClientFilter = true,
   onStatusChange,
   onClientChange,
   onOwnerChange,
@@ -88,42 +89,44 @@ const FilterButton = ({
       </div>
 
       {/* Client Dropdown */}
-      <div className="position-relative">
-        <button
-          type="button"
-          className={`btn filter-pill rounded-pill d-inline-flex align-items-center gap-2 ${
-            client !== 'All' ? 'filter-pill--selected' : ''
-          }`}
-          onClick={() => toggle('client')}
-          aria-expanded={openMenu === 'client'}
-        >
-          <span>Client: {client}</span>
-          <ChevronDown />
-        </button>
+      {showClientFilter && (
+        <div className="position-relative">
+          <button
+            type="button"
+            className={`btn filter-pill rounded-pill d-inline-flex align-items-center gap-2 ${
+              client !== 'All' ? 'filter-pill--selected' : ''
+            }`}
+            onClick={() => toggle('client')}
+            aria-expanded={openMenu === 'client'}
+          >
+            <span>Client: {client}</span>
+            <ChevronDown />
+          </button>
 
-        {openMenu === 'client' && (
-          <ul className="filter-menu" role="menu">
-            {['All', ...clients].map((c) => (
-              <li key={c} role="none">
-                <button
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={client === c}
-                  className={`filter-menu__item ${
-                    client === c ? 'is-selected' : ''
-                  }`}
-                  onClick={() => {
-                    onClientChange?.(c);
-                    setOpenMenu(null);
-                  }}
-                >
-                  {c}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+          {openMenu === 'client' && (
+            <ul className="filter-menu" role="menu">
+              {['All', ...clients].map((c) => (
+                <li key={c} role="none">
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={client === c}
+                    className={`filter-menu__item ${
+                      client === c ? 'is-selected' : ''
+                    }`}
+                    onClick={() => {
+                      onClientChange?.(c);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    {c}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {/* Owner Dropdown */}
       <div className="position-relative">

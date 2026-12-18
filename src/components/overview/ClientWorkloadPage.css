@@ -1,6 +1,6 @@
 .client-workload-card {
-  background-color: #fcfaf5;
-  border: 1px solid #e6dfd3;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-card-alt);
   border-radius: 14px;
   padding: 16px 18px;
   cursor: pointer;
@@ -8,21 +8,21 @@
 }
 
 .client-workload-card:hover {
-  border-color: #cfc6b6;
-  box-shadow: 0 6px 16px rgba(35, 33, 28, 0.05);
+  border-color: var(--border-control-hover);
+  box-shadow: var(--shadow-client-card-hover);
   transform: translateY(-1px);
 }
 
 .client-workload-card.is-selected {
-  border-color: #3f6e49;
-  background-color: #f4f7f1;
-  box-shadow: 0 0 0 1px #3f6e49;
+  border-color: var(--green-primary);
+  background-color: var(--green-selected-card-bg);
+  box-shadow: 0 0 0 1px var(--green-primary);
 }
 
 .client-workload-card__name {
   font-size: 1rem;
   font-weight: 600;
-  color: #1c1917;
+  color: var(--ink-strong);
 }
 
 .client-workload-card__brand {
@@ -30,8 +30,8 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  background-color: #f1ece1;
-  color: #57534a;
+  background-color: var(--menu-hover-bg);
+  color: var(--ink-soft);
   font-size: 11px;
   font-weight: 500;
 }
@@ -47,52 +47,49 @@
 }
 
 .client-workload-card__risk--danger {
-  background-color: #fcede9;
-  color: #9e3226;
+  background-color: var(--danger-card-bg);
+  color: var(--danger-title);
 }
 
 .client-workload-card__risk--warning {
-  background-color: #fdf3dc;
-  color: #8a560b;
+  background-color: var(--warning-card-bg);
+  color: var(--warning-active-ink);
 }
 
 .client-workload-card__risk--success {
-  background-color: #ecf2e6;
-  color: #3a633d;
+  background-color: var(--on-track-header-bg);
+  color: var(--on-track-title);
 }
 
 .client-workload-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #ece6da;
+  border-top: 1px solid var(--border-metric);
 }
 
 .client-workload-metric__label {
   font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8f8a7d;
+  color: var(--muted);
 }
 
 .client-workload-metric__value {
   font-size: 15px;
   font-weight: 600;
-  color: #23211c;
+  color: var(--ink);
 }
 
 .client-workload-metric__value.is-danger {
-  color: #b93829;
+  color: var(--danger-strong);
 }
 
 .client-workload-metric__value.is-warning {
-  color: #a66912;
+  color: var(--warning-metric-ink);
 }
 
 .client-workload-metric__value.is-success {
-  color: #3a633d;
+  color: var(--on-track-title);
 }
 
 .client-workload-owner-chip {
@@ -100,8 +97,8 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 6px;
-  background-color: #f1ece1;
-  color: #3f3b34;
+  background-color: var(--menu-hover-bg);
+  color: var(--ink-dark-muted);
   font-size: 11px;
   font-weight: 500;
 }
@@ -112,7 +109,7 @@
   padding: 0;
   font-size: 12px;
   font-weight: 500;
-  color: #3f6e49;
+  color: var(--green-primary);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -124,7 +121,20 @@
 }
 
 .client-workload-tab.is-active {
-  background-color: #eef3e8;
-  border-color: #9bb895;
-  color: #1f3322;
+  background-color: var(--green-selected-bg);
+  border-color: var(--on-track-tab-border);
+  color: var(--green-selected-ink);
+}
+
+.client-workload-table-box {
+  border-color: var(--completed-border);
+}
+
+.client-workload-table-header {
+  background-color: var(--completed-header-bg);
+  border-bottom-color: var(--completed-header-border);
+}
+
+.client-workload-table-title {
+  color: var(--ink);
 }

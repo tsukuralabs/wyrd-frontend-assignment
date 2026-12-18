@@ -134,7 +134,7 @@ const OverviewPage = ({
   ];
 
   return (
-    <main className="main flex-grow-1 body-surface px-4 py-4">
+    <main className="main flex-grow-1 body-surface p-3 p-md-4 p-lg-5">
       <div className="container-fluid p-0">
         <header className="page-head pb-3 mb-4 d-flex flex-wrap justify-content-between align-items-end gap-3">
           <div>
@@ -231,8 +231,8 @@ const OverviewPage = ({
                         </span>
                       </div>
 
-                      <div className="client-workload-metrics">
-                        <div>
+                      <div className="row g-2 client-workload-metrics">
+                        <div className="col-6 col-sm-3">
                           <div className="client-workload-metric__label">Overdue</div>
                           <div
                             className={`client-workload-metric__value ${
@@ -242,7 +242,7 @@ const OverviewPage = ({
                             {client.overdue}
                           </div>
                         </div>
-                        <div>
+                        <div className="col-6 col-sm-3">
                           <div className="client-workload-metric__label">Blocked</div>
                           <div
                             className={`client-workload-metric__value ${
@@ -252,7 +252,7 @@ const OverviewPage = ({
                             {client.blocked}
                           </div>
                         </div>
-                        <div>
+                        <div className="col-6 col-sm-3">
                           <div className="client-workload-metric__label">Urgent</div>
                           <div
                             className={`client-workload-metric__value ${
@@ -262,7 +262,7 @@ const OverviewPage = ({
                             {client.urgent}
                           </div>
                         </div>
-                        <div>
+                        <div className="col-6 col-sm-3">
                           <div className="client-workload-metric__label">Done</div>
                           <div className="client-workload-metric__value is-success">
                             {client.done}/{client.total}
@@ -371,25 +371,21 @@ const OverviewPage = ({
 
         {/* Client Deliverables Table */}
         <section
-          className="attention-box"
-          style={{ borderColor: '#e2dfd5' }}
+          className="attention-box client-workload-table-box"
           aria-label="Client deliverables"
         >
-          <div
-            className="attention-box__header"
-            style={{ backgroundColor: '#f2f0e8', borderBottomColor: '#e4e1d6' }}
-          >
+          <div className="attention-box__header px-3 py-2 px-md-4 py-md-3 client-workload-table-header">
             <div className="attention-box__title-group">
               <span className="workload-card__icon d-inline-flex align-items-center">
                 <BarChartIcon />
               </span>
-              <h2 className="attention-box__title" style={{ color: '#23211c' }}>
+              <h2 className="attention-box__title client-workload-table-title">
                 {clientFilter === 'All' ? 'All Client Deliverables' : clientFilter}
               </h2>
               <span className="attention-box__count">({filteredItems.length})</span>
             </div>
 
-            <span className="small text-muted">
+            <span className="small text-muted d-none d-sm-inline">
               Click any card above to filter or any row to inspect details
             </span>
           </div>
