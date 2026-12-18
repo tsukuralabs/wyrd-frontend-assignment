@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
+import COLORS from '../../styles/colors';
 import { ArrowRightIcon, CheckCircleIcon } from '../../icons/icons';
 import {
   buildPeopleAndClientMaps,
@@ -36,10 +37,18 @@ const OnTrackBox = ({
   return (
     <section className="attention-box on-track-box my-3" aria-label="On Track">
       <div className="attention-box__header px-3 py-2 px-md-4 py-md-3 on-track-box__header">
-        <div className="attention-box__title-group">
-          <CheckCircleIcon />
-          <h2 className="attention-box__title on-track-box__title">On Track</h2>
-          <span className="attention-box__count">({onTrackItems.length})</span>
+        <div className="d-flex flex-column">
+          <div className="attention-box__title-group">
+            <CheckCircleIcon />
+            <h2 className="attention-box__title on-track-box__title">On Track</h2>
+            <span className="attention-box__count">({onTrackItems.length})</span>
+          </div>
+          <span
+            className="d-md-none attention-box__mobile-subtitle"
+            style={{ color: COLORS.inkSoft }}
+          >
+            Work that is on track and on schedule.
+          </span>
         </div>
 
         <button

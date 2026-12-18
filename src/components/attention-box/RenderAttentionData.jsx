@@ -1,3 +1,4 @@
+import COLORS from '../../styles/colors';
 import {
   STATUS_LABELS,
   formatDueDate,
@@ -14,6 +15,25 @@ const PRIORITY_TEXT = {
   low: 'low',
 };
 
+const MOBILE_DUE_PILL_STYLES = {
+  danger: {
+    className: 'attention-due-pill--danger',
+    color: COLORS.overdue,
+  },
+  warning: {
+    className: 'attention-due-pill--warning',
+    color: COLORS.accent,
+  },
+  success: {
+    className: 'attention-due-pill--success',
+    color: COLORS.done,
+  },
+  neutral: {
+    className: 'attention-due-pill--neutral',
+    color: COLORS.inkSoft,
+  },
+};
+
 /**
  * Renders the table rows for Needs Attention work items using data from
  * work-items.json and people-and-clients.json.
@@ -23,6 +43,7 @@ const RenderAttentionData = ({
   today = '',
   peopleMap,
   limit,
+  tone,
   showReasonTags = false,
   highlightOverdue = true,
   onSelectItem,
@@ -136,56 +157,61 @@ const RenderAttentionData = ({
         </table>
       </div>
 
-      {/* Phone Stacked Cards */}
-      <div className="attention-mobile-list d-md-none">
-        {preparedRows.map((row) => (
-          <div
-            key={row.item.id}
-            role={onSelectItem ? 'button' : undefined}
-            tabIndex={onSelectItem ? 0 : undefined}
-            className={`attention-mobile-card ${
-              onSelectItem ? 'attention-mobile-card--interactive' : ''
-            }`}
-            onClick={onSelectItem ? () => onSelectItem(row.item) : undefined}
-            onKeyDown={
-              onSelectItem
-                ? (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectItem(row.item);
-                    }
-                  }
-                : undefined
-            }
-          >
-            <div className="attention-mobile-card__top">
-              <div className="d-flex flex-wrap align-items-center gap-2">
-                <span className="attention-cell-id">{row.item.id}</span>
-                <span className={`attention-status-pill ${row.statusClass}`}>
-                  {row.statusLabel}
-                </span>
-                <span className={`attention-priority ${row.priorityClass}`}>
-                  {row.priorityLabel}
-                </span>
-              </div>
-              <span className={`attention-cell-due ${row.dueClass}`}>
-                {row.dueLabel}
-              </span>
-            </div>
+      {/* Mobile 6-Column Compact Table (< 768px matching mobile design) */}
+      <div className="table-responsive d-md-none">
+        <table className="attention-table attention-table--mobile">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">TITLE</th>
+              <th scope="col">CLIENT</th>
+              <th scope="col">BRAND</th>
+              <th scope="col">TYPE</th>
+              <th scope="col">DUE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {preparedRows.map((row) => {
+              const resolvedTone =
+                tone ||
+                (row.isOverdue || row.isUrgent
+                  ? 'danger'
+                  : row.isBlocked
+                    ? 'warning'
+                    : row.item.status === 'done'
+                      ? 'neutral'
+                      : 'success');
+              const duePill =
+                MOBILE_DUE_PILL_STYLES[resolvedTone] ||
+                MOBILE_DUE_PILL_STYLES.neutral;
 
-            <div className="attention-mobile-card__title">{row.item.title}</div>
-            {renderReasonBadges(row)}
-
-            <div className="attention-mobile-card__meta">
-              <span>
-                {row.item.client} · {row.item.brand} · {row.item.type}
-              </span>
-              <span className="attention-cell-owners" title={row.ownerTitle}>
-                {row.ownerInitials}
-              </span>
-            </div>
-          </div>
-        ))}
+              return (
+                <tr
+                  key={row.item.id}
+                  className={onSelectItem ? 'attention-table__row--interactive' : ''}
+                  onClick={onSelectItem ? () => onSelectItem(row.item) : undefined}
+                >
+                  <td className="attention-cell-id">{row.item.id}</td>
+                  <td className="attention-cell-title attention-cell-title--mobile">
+                    <div>{row.item.title}</div>
+                    {renderReasonBadges(row)}
+                  </td>
+                  <td className="attention-cell-meta">{row.item.client}</td>
+                  <td className="attention-cell-meta">{row.item.brand}</td>
+                  <td className="attention-cell-meta">{row.item.type}</td>
+                  <td>
+                    <span
+                      className={`attention-due-pill ${duePill.className}`}
+                      style={{ color: duePill.color }}
+                    >
+                      {row.dueLabel}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </>
   );

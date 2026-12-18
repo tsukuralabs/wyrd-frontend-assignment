@@ -17,6 +17,7 @@ const RenderInProgressData = ({
     today={today}
     peopleMap={peopleMap}
     limit={limit}
+    tone="warning"
     highlightOverdue={false}
     showReasonTags={false}
     onSelectItem={onSelectItem}

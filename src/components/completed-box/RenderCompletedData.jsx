@@ -16,6 +16,7 @@ const RenderCompletedData = ({
     today={today}
     peopleMap={peopleMap}
     limit={limit}
+    tone="neutral"
     highlightOverdue={false}
     showReasonTags={false}
     onSelectItem={onSelectItem}

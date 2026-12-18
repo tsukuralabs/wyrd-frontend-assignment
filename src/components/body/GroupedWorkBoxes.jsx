@@ -143,6 +143,7 @@ const GroupedWorkBoxes = ({
               today={today}
               peopleMap={peopleMap}
               limit={isExpanded ? undefined : 3}
+              tone={group.tone}
               highlightOverdue={group.tone === 'danger'}
               onSelectItem={setSelectedItem}
             />

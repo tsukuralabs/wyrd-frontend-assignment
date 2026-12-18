@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
-import { BarChartIcon } from '../../icons/icons';
+import COLORS from '../../styles/colors';
+import { ArrowRightIcon, BarChartIcon } from '../../icons/icons';
 import './ClientWorkloadOverview.css';
 
 const ClientWorkloadOverview = ({
@@ -8,6 +9,7 @@ const ClientWorkloadOverview = ({
   today = workItems.today,
   selectedClient = null,
   onSelectClient,
+  onViewDetails,
 }) => {
   const clients = useMemo(() => {
     const map = new Map();
@@ -74,34 +76,58 @@ const ClientWorkloadOverview = ({
   return (
     <section
       className="workload-card p-3 p-lg-4 my-3"
+      style={{
+        backgroundColor: COLORS.page,
+        borderColor: COLORS.rule,
+      }}
       aria-label="Client Workload Overview"
     >
       {/* Header Row */}
-      <div className="d-flex justify-content-between align-items-center mb-3">
+      <div className="d-flex justify-content-between align-items-center mb-2 mb-md-3">
         <div className="d-flex align-items-center gap-2">
-          <span className="workload-card__icon d-inline-flex align-items-center">
+          <span
+            className="workload-card__icon d-inline-flex align-items-center"
+            style={{ color: COLORS.done }}
+          >
             <BarChartIcon />
           </span>
-          <h2 className="workload-card__title m-0">Client Workload Overview</h2>
+          <h2
+            className="workload-card__title m-0"
+            style={{ color: COLORS.ink }}
+          >
+            Client Workload Overview
+          </h2>
         </div>
+
+        {onViewDetails && (
+          <button
+            type="button"
+            className="btn btn-link p-0 text-decoration-none workload-card__link d-inline-flex d-md-none align-items-center gap-1"
+            onClick={() => onViewDetails()}
+            style={{ color: COLORS.ink }}
+          >
+            <span>View details</span>
+            <ArrowRightIcon />
+          </button>
+        )}
       </div>
 
-      {/* Clients Grid */}
-      <div className="row g-2 g-lg-0 workload-grid">
+      {/* Clients Grid (horizontal 3-up scroll on mobile, grid on md+) */}
+      <div className="row flex-nowrap flex-md-wrap overflow-x-auto g-2 g-lg-0 workload-grid">
         {clients.map((client, index) => (
           <div
             key={client.name}
-            className={`col-12 col-sm-6 col-lg workload-col ${
+            className={`col-5 col-sm-4 col-md-6 col-lg workload-col ${
               index === 0
-                ? 'pe-lg-2'
+                ? 'pe-md-2'
                 : index === clients.length - 1
-                  ? 'ps-lg-2'
-                  : 'px-lg-2'
+                  ? 'ps-md-2'
+                  : 'px-md-2'
             }`}
           >
             {index < clients.length - 1 && (
               <span
-                className="d-none d-lg-block workload-divider"
+                className="d-block workload-divider"
                 aria-hidden="true"
               />
             )}

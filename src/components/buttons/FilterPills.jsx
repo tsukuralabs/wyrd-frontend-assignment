@@ -58,7 +58,7 @@ const FilterPills = ({
   ];
 
   return (
-    <div className="d-flex flex-wrap align-items-center gap-2">
+    <div className="d-flex flex-nowrap flex-md-wrap align-items-center gap-2 flex-shrink-0">
       {pills.map((pill) => {
         const isActive = activeQuickFilter === pill.key;
         return (

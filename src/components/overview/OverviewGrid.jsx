@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
+import COLORS from '../../styles/colors';
 import {
   WarningIcon,
   BlockedIcon,
@@ -69,20 +70,37 @@ const OverviewGrid = ({
 
   return (
     <section className="overview-grid my-3" aria-label="Work items summary">
-      <div className="row g-3">
+      <div className="row g-2 g-md-3">
         {cards.map((card) => (
-          <div key={card.key} className="col-12 col-sm-6 col-xl-3">
+          <div key={card.key} className="col-6 col-xl-3">
             <button
               type="button"
-              className={`overview-card overview-card--${card.variant} w-100 text-start d-flex justify-content-between align-items-center`}
+              className={`overview-card overview-card--${card.variant} p-3 p-md-4 w-100 h-100 text-start d-flex justify-content-between align-items-center`}
               onClick={onCardClick ? () => onCardClick(card.key) : undefined}
             >
-              <div className="d-flex align-items-start gap-3">
-                <span className="overview-card__icon mt-1">{card.icon}</span>
-                <div>
-                  <div className="overview-card__count">{card.count}</div>
-                  <div className="overview-card__title">{card.title}</div>
-                  <div className="overview-card__subtitle">{card.subtitle}</div>
+              <div className="d-flex align-items-start gap-2 gap-md-3 min-w-0">
+                <span className="overview-card__icon mt-1 flex-shrink-0">
+                  {card.icon}
+                </span>
+                <div className="min-w-0">
+                  <div
+                    className="overview-card__count"
+                    style={{ color: COLORS.ink }}
+                  >
+                    {card.count}
+                  </div>
+                  <div
+                    className="overview-card__title"
+                    style={{ color: COLORS.ink }}
+                  >
+                    {card.title}
+                  </div>
+                  <div
+                    className="overview-card__subtitle"
+                    style={{ color: COLORS.inkSoft }}
+                  >
+                    {card.subtitle}
+                  </div>
                 </div>
               </div>
 

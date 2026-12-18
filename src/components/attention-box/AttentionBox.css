@@ -333,53 +333,68 @@
   border-radius: 14px;
 }
 
-/* Mobile Stacked Card List (hidden >= md via Bootstrap d-md-none) */
-.attention-mobile-list {
-  display: flex;
-  flex-direction: column;
+/* Mobile Header Subtitle & Compact 6-Column Table (< 768px) */
+.attention-box__mobile-subtitle {
+  font-size: 11.5px;
+  line-height: 1.3;
+  margin-top: 3px;
+  padding-left: 32px;
 }
 
-.attention-mobile-card {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border-table-row);
-  background-color: var(--box-bg);
-  transition: background-color 0.12s ease;
+.attention-table--mobile thead th {
+  padding: 9px 8px;
+  font-size: 9.5px;
 }
 
-.attention-mobile-card:last-child {
-  border-bottom: none;
+.attention-table--mobile tbody td {
+  padding: 10px 8px;
+  font-size: 11.5px;
 }
 
-.attention-mobile-card--interactive {
-  cursor: pointer;
+.attention-table--mobile thead th:first-child,
+.attention-table--mobile tbody td:first-child {
+  padding-left: 14px;
 }
 
-.attention-mobile-card:hover {
-  background-color: var(--box-row-hover-bg);
+.attention-table--mobile thead th:last-child,
+.attention-table--mobile tbody td:last-child {
+  padding-right: 14px;
+  text-align: right;
 }
 
-.attention-mobile-card__top {
-  display: flex;
+.attention-table--mobile .attention-cell-id {
+  font-size: 10.5px;
+}
+
+.attention-cell-title--mobile {
+  font-size: 12px;
+  line-height: 1.3;
+  min-width: 140px;
+}
+
+.attention-due-pill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.attention-mobile-card__title {
-  font-size: 14px;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 500;
-  color: var(--ink);
-  line-height: 1.35;
+  white-space: nowrap;
 }
 
-.attention-mobile-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 12.5px;
-  color: var(--ink-soft);
+.attention-due-pill--danger {
+  background-color: var(--danger-card-bg);
+}
+
+.attention-due-pill--warning {
+  background-color: var(--warning-card-bg);
+}
+
+.attention-due-pill--success {
+  background-color: var(--on-track-header-bg);
+}
+
+.attention-due-pill--neutral {
+  background-color: var(--pill-todo-bg);
 }

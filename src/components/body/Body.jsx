@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
 import Search from '../search/Search';
+import OverviewGrid from '../overview/OverviewGrid';
 import ClientWorkloadOverview from '../overview/ClientWorkloadOverview';
 import AttentionBox from '../attention-box/AttentionBox';
 import InProgressBox from '../in-progress-box/InProgressBox';
@@ -11,6 +12,7 @@ import GroupedWorkBoxes from './GroupedWorkBoxes';
 import FilterButton from '../buttons/FilterButton';
 import FilterPills from '../buttons/FilterPills';
 import FiltersMenu from '../buttons/FiltersMenu';
+import COLORS from '../../styles/colors';
 import { StrokeChevronDownIcon } from '../../icons/icons';
 import {
   filterMainWorkItems,
@@ -27,6 +29,8 @@ const Body = ({
   onToggleHideDone,
   selectedClient: controlledSelectedClient,
   onSelectClient,
+  mobileSearchOpen = false,
+  onOpenOverview,
   onViewAllAttention,
   onSelectAttentionItem,
   onViewAllInProgress,
@@ -38,6 +42,7 @@ const Body = ({
 }) => {
   const [groupBy, setGroupBy] = useState('Priority');
   const [groupMenuOpen, setGroupMenuOpen] = useState(false);
+  const [filterDropdownOpen, setFilterDropdownOpen] = useState(false);
   const [internalHideDone, setInternalHideDone] = useState(true);
   const hideDone = controlledHideDone ?? internalHideDone;
   const setHideDone = onToggleHideDone ?? setInternalHideDone;
@@ -164,23 +169,69 @@ const Body = ({
     };
   }, [groupMenuOpen]);
 
+  const mobileClientCount = useMemo(
+    () => new Set(navScoped.items.map((item) => item.client)).size,
+    [navScoped.items]
+  );
+
+  const handleOverviewCardClick = (cardKey) => {
+    const map = {
+      overdue: 'overdue',
+      blocked: 'blocked',
+      urgent_high: 'urgent',
+      in_progress: 'in_progress',
+    };
+    const target = map[cardKey];
+    if (target) {
+      setQuickFilter((prev) => (prev === target ? null : target));
+    }
+  };
+
   return (
-    <main className="main flex-grow-1 body-surface p-3 p-md-4 p-lg-5">
+    <main
+      className="main flex-grow-1 body-surface p-3 p-md-4 p-lg-5"
+      style={{ backgroundColor: COLORS.page }}
+    >
       <div className="container-fluid p-0">
-        <header className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-3 pb-3">
+        {mobileSearchOpen && (
+          <div className="d-md-none mb-3">
+            <Search
+              onSelect={(item, category) =>
+                setSelectedItem({ item, category })
+              }
+            />
+          </div>
+        )}
+
+        <header className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-2 gap-md-3 pb-2 pb-md-3">
           {/* Left: Eyebrow + Title */}
           <div>
-            <div className="body-eyebrow text-uppercase">
+            <div
+              className="body-eyebrow text-uppercase"
+              style={{ color: COLORS.muted }}
+            >
               {navScoped.eyebrow}
             </div>
-            <h1 className="body-title text-start m-0">{activeNav}</h1>
-            {navScoped.subtitle && (
+            <h1
+              className="body-title text-start m-0"
+              style={{ color: COLORS.ink }}
+            >
+              {activeNav}
+            </h1>
+            {navScoped.subtitle ? (
               <p className="subtitle mb-0 mt-1">{navScoped.subtitle}</p>
+            ) : (
+              <p
+                className="d-md-none small mb-0 mt-1"
+                style={{ color: COLORS.inkSoft }}
+              >
+                {navScoped.items.length} items across {mobileClientCount} clients
+              </p>
             )}
           </div>
 
-          {/* Right: Search + Group Dropdown + Hide Done Toggle */}
-          <div className="row g-2 align-items-center">
+          {/* Right: Search + Group Dropdown + Hide Done Toggle (md+ desktop/tablet bar) */}
+          <div className="d-none d-md-flex row g-2 align-items-center">
             <div className="col-12 col-md-auto body-search-slot">
               <Search
                 onSelect={(item, category) =>
@@ -269,6 +320,14 @@ const Body = ({
             </div>
           )}
 
+          <div className="d-md-none">
+            <OverviewGrid
+              items={filteredItems}
+              today={workItems.today}
+              onCardClick={handleOverviewCardClick}
+            />
+          </div>
+
           {navScoped.scopeType !== 'client' && (
             <ClientWorkloadOverview
               items={navScoped.items}
@@ -277,11 +336,16 @@ const Body = ({
               onSelectClient={(clientName) =>
                 setSelectedClient(selectedClient === clientName ? null : clientName)
               }
+              onViewDetails={onOpenOverview}
             />
           )}
 
-          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 my-3">
-            <div className="d-flex flex-wrap align-items-center gap-2">
+          <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 my-3">
+            <div
+              className={`d-flex flex-nowrap flex-md-wrap align-items-center gap-2 pb-1 pb-md-0 ${
+                filterDropdownOpen ? 'flex-wrap' : 'overflow-x-auto'
+              }`}
+            >
               <FilterButton
                 status={statusFilter}
                 client={selectedClient ?? 'All'}
@@ -289,6 +353,7 @@ const Body = ({
                 clients={clientNames}
                 owners={ownerInitials}
                 showClientFilter={navScoped.scopeType !== 'client'}
+                onOpenChange={setFilterDropdownOpen}
                 onStatusChange={setStatusFilter}
                 onClientChange={(client) => {
                   const nextClient = client === 'All' ? null : client;

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
+import COLORS from '../../styles/colors';
 import { ArrowRightIcon, PauseCircleIcon } from '../../icons/icons';
 import {
   buildPeopleAndClientMaps,
@@ -33,12 +34,20 @@ const InProgressBox = ({
   return (
     <section className="attention-box in-progress-box my-3" aria-label="In Progress">
       <div className="attention-box__header px-3 py-2 px-md-4 py-md-3 in-progress-box__header">
-        <div className="attention-box__title-group">
-          <PauseCircleIcon />
-          <h2 className="attention-box__title in-progress-box__title">
-            In Progress
-          </h2>
-          <span className="attention-box__count">({inProgressItems.length})</span>
+        <div className="d-flex flex-column">
+          <div className="attention-box__title-group">
+            <PauseCircleIcon />
+            <h2 className="attention-box__title in-progress-box__title">
+              In Progress
+            </h2>
+            <span className="attention-box__count">({inProgressItems.length})</span>
+          </div>
+          <span
+            className="d-md-none attention-box__mobile-subtitle"
+            style={{ color: COLORS.inkSoft }}
+          >
+            Active and queued deliverables currently in flight.
+          </span>
         </div>
 
         <button

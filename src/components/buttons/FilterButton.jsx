@@ -21,9 +21,14 @@ const FilterButton = ({
   onStatusChange,
   onClientChange,
   onOwnerChange,
+  onOpenChange,
 }) => {
   const [openMenu, setOpenMenu] = useState(null);
   const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    onOpenChange?.(openMenu !== null);
+  }, [openMenu, onOpenChange]);
 
   useEffect(() => {
     const closeOnOutside = (e) => {
@@ -51,7 +56,10 @@ const FilterButton = ({
     setOpenMenu((prev) => (prev === name ? null : name));
 
   return (
-    <div ref={wrapperRef} className="d-flex flex-wrap align-items-center gap-2">
+    <div
+      ref={wrapperRef}
+      className="d-flex flex-nowrap flex-md-wrap align-items-center gap-2 flex-shrink-0"
+    >
       {/* Status / All Dropdown (Green Primary Pill) */}
       <div className="position-relative">
         <button

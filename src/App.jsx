@@ -8,7 +8,8 @@ import InProgressPage from './components/in-progress-box/InProgressPage';
 import OnTrackPage from './components/on-track-box/OnTrackPage';
 import CompletedPage from './components/completed-box/CompletedPage';
 import OverviewPage from './components/overview/OverviewPage';
-import { MenuIcon } from './icons/icons';
+import { MenuIcon, SearchIcon } from './icons/icons';
+import COLORS from './styles/colors';
 import {
   INTERNAL_NAV_LINKS,
   getNavScopedData,
@@ -29,6 +30,7 @@ const App = () => {
   const [activePage, setActivePage] = useState(getPageFromHash);
   const [focusedItem, setFocusedItem] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -90,7 +92,42 @@ const App = () => {
 
   return (
     <div className="d-flex flex-column flex-lg-row w-100 min-vh-100">
-      <header className="mobile-topbar d-lg-none">
+      <header
+        className="mobile-topbar d-md-none"
+        style={{
+          backgroundColor: COLORS.page,
+          borderBottomColor: COLORS.rule,
+        }}
+      >
+        <button
+          type="button"
+          className="mobile-brand-trigger d-inline-flex align-items-center gap-2"
+          aria-label="Open navigation menu"
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen(true)}
+          style={{ color: COLORS.ink }}
+        >
+          <MenuIcon />
+          <span className="mobile-topbar__brand">Workspace</span>
+        </button>
+
+        <button
+          type="button"
+          className="mobile-icon-circle"
+          aria-label="Toggle search"
+          aria-expanded={mobileSearchOpen}
+          onClick={() => setMobileSearchOpen((prev) => !prev)}
+          style={{
+            color: COLORS.ink,
+            borderColor: COLORS.rule,
+            backgroundColor: COLORS.sidebar,
+          }}
+        >
+          <SearchIcon />
+        </button>
+      </header>
+
+      <header className="mobile-topbar d-none d-md-flex d-lg-none">
         <button
           type="button"
           className="mobile-menu-btn"
@@ -150,6 +187,8 @@ const App = () => {
           onToggleHideDone={setHideDone}
           selectedClient={selectedClient}
           onSelectClient={setSelectedClient}
+          mobileSearchOpen={mobileSearchOpen}
+          onOpenOverview={() => handleSelectNav('Overview')}
           onViewAllAttention={() =>
             handleOpenSubPage('needs-attention', '#needs-attention', null)
           }

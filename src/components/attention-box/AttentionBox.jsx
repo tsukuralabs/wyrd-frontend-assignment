@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
+import COLORS from '../../styles/colors';
 import { ArrowRightIcon } from '../../icons/icons';
 import {
   buildPeopleAndClientMaps,
@@ -35,12 +36,20 @@ const AttentionBox = ({
   return (
     <section className="attention-box my-3" aria-label="Needs Attention">
       <div className="attention-box__header px-3 py-2 px-md-4 py-md-3">
-        <div className="attention-box__title-group">
-          <span className="attention-box__indicator" aria-hidden="true">
-            <span className="attention-box__indicator-dot" />
+        <div className="d-flex flex-column">
+          <div className="attention-box__title-group">
+            <span className="attention-box__indicator" aria-hidden="true">
+              <span className="attention-box__indicator-dot" />
+            </span>
+            <h2 className="attention-box__title">Needs Attention</h2>
+            <span className="attention-box__count">({attentionItems.length})</span>
+          </div>
+          <span
+            className="d-md-none attention-box__mobile-subtitle"
+            style={{ color: COLORS.inkSoft }}
+          >
+            Overdue or high-priority work that needs your focus.
           </span>
-          <h2 className="attention-box__title">Needs Attention</h2>
-          <span className="attention-box__count">({attentionItems.length})</span>
         </div>
 
         <button
@@ -60,6 +69,7 @@ const AttentionBox = ({
         today={today}
         peopleMap={peopleMap}
         limit={previewLimit}
+        tone="danger"
         emptyMessage={emptyMessage}
         onSelectItem={onSelectItem}
       />

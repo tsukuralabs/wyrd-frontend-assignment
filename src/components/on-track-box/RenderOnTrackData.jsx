@@ -16,6 +16,7 @@ const RenderOnTrackData = ({
     today={today}
     peopleMap={peopleMap}
     limit={limit}
+    tone="success"
     highlightOverdue={false}
     showReasonTags={false}
     onSelectItem={onSelectItem}

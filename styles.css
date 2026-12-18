@@ -65,6 +65,25 @@ body {
   font-weight: 500;
 }
 
+.mobile-brand-trigger {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobile-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+
 /* Sidebar (Bootstrap 5 offcanvas-lg handles <992px drawer vs >=992px column) */
 .sidebar.offcanvas-lg {
   --bs-offcanvas-width: 260px;
