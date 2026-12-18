@@ -324,6 +324,9 @@ const Body = ({
             <OverviewGrid
               items={filteredItems}
               today={workItems.today}
+              activeKey={
+                quickFilter === 'urgent' ? 'urgent_high' : quickFilter
+              }
               onCardClick={handleOverviewCardClick}
             />
           </div>

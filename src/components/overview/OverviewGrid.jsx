@@ -1,18 +1,12 @@
 import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
 import COLORS from '../../styles/colors';
-import {
-  WarningIcon,
-  BlockedIcon,
-  FlameIcon,
-  PlayIcon,
-  ArrowRightIcon,
-} from '../../icons/icons';
 import './OverviewGrid.css';
 
 const OverviewGrid = ({
   items = workItems.items,
   today = workItems.today,
+  activeKey = null,
   onCardClick,
 }) => {
   const stats = useMemo(() => {
@@ -33,83 +27,110 @@ const OverviewGrid = ({
     return { overdue, blocked, urgentHigh, inProgress };
   }, [items, today]);
 
-  const cards = [
+  const metrics = [
     {
       key: 'overdue',
       count: stats.overdue,
       title: 'Overdue',
       subtitle: 'Needs attention',
-      variant: 'danger',
-      icon: <WarningIcon />,
+      dotColor: COLORS.overdue,
     },
     {
       key: 'blocked',
       count: stats.blocked,
       title: 'Blocked',
       subtitle: 'Requires intervention',
-      variant: 'warning',
-      icon: <BlockedIcon />,
+      dotColor: COLORS.accent,
     },
     {
       key: 'urgent_high',
       count: stats.urgentHigh,
       title: 'Urgent / High',
       subtitle: 'Incomplete tasks',
-      variant: 'danger',
-      icon: <FlameIcon />,
+      dotColor: COLORS.overdue,
     },
     {
       key: 'in_progress',
       count: stats.inProgress,
       title: 'In Progress',
       subtitle: 'Currently active',
-      variant: 'success',
-      icon: <PlayIcon />,
+      dotColor: COLORS.done,
     },
   ];
 
   return (
-    <section className="overview-grid my-3" aria-label="Work items summary">
-      <div className="row g-2 g-md-3">
-        {cards.map((card) => (
-          <div key={card.key} className="col-6 col-xl-3">
-            <button
-              type="button"
-              className={`overview-card overview-card--${card.variant} p-3 p-md-4 w-100 h-100 text-start d-flex justify-content-between align-items-center`}
-              onClick={onCardClick ? () => onCardClick(card.key) : undefined}
-            >
-              <div className="d-flex align-items-start gap-2 gap-md-3 min-w-0">
-                <span className="overview-card__icon mt-1 flex-shrink-0">
-                  {card.icon}
-                </span>
+    <section
+      className="overview-strip my-3"
+      style={{
+        backgroundColor: COLORS.page,
+        borderColor: COLORS.rule,
+      }}
+      aria-label="Work items summary"
+    >
+      <div className="row g-0">
+        {metrics.map((metric, index) => {
+          const isSelected = activeKey === metric.key;
+          const showRightDivider = index < metrics.length - 1;
+          const rightDividerClass =
+            index === 1 ? 'd-none d-md-block' : 'd-block';
+          const showMobileBottomDivider = index < 2;
+
+          return (
+            <div key={metric.key} className="col-6 col-md-3 position-relative">
+              {showRightDivider && (
+                <span
+                  className={`overview-strip__divider-v ${rightDividerClass}`}
+                  aria-hidden="true"
+                />
+              )}
+              {showMobileBottomDivider && (
+                <span
+                  className="overview-strip__divider-h d-md-none"
+                  aria-hidden="true"
+                />
+              )}
+
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                className={`overview-strip__item p-3 p-lg-4 w-100 h-100 text-start d-flex justify-content-between align-items-center gap-2 ${
+                  isSelected ? 'is-selected' : ''
+                }`}
+                onClick={onCardClick ? () => onCardClick(metric.key) : undefined}
+              >
                 <div className="min-w-0">
+                  <div className="d-flex align-items-center gap-2 mb-1">
+                    <span
+                      className="overview-strip__dot flex-shrink-0"
+                      style={{ backgroundColor: metric.dotColor }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="overview-strip__title text-truncate"
+                      style={{ color: COLORS.inkSoft }}
+                    >
+                      {metric.title}
+                    </span>
+                  </div>
+
                   <div
-                    className="overview-card__count"
+                    className="overview-strip__count"
                     style={{ color: COLORS.ink }}
                   >
-                    {card.count}
+                    {metric.count}
                   </div>
+
                   <div
-                    className="overview-card__title"
-                    style={{ color: COLORS.ink }}
+                    className="overview-strip__subtitle d-none d-sm-block text-truncate"
+                    style={{ color: COLORS.muted }}
                   >
-                    {card.title}
-                  </div>
-                  <div
-                    className="overview-card__subtitle"
-                    style={{ color: COLORS.inkSoft }}
-                  >
-                    {card.subtitle}
+                    {metric.subtitle}
                   </div>
                 </div>
-              </div>
-
-              <span className="overview-card__arrow rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0">
-                <ArrowRightIcon />
-              </span>
-            </button>
-          </div>
-        ))}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

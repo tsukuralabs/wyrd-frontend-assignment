@@ -152,6 +152,7 @@ const OverviewPage = ({
         <OverviewGrid
           items={filteredItems}
           today={today}
+          activeKey={statusTab === 'urgent' ? 'urgent_high' : statusTab}
           onCardClick={(cardKey) => {
             const map = {
               overdue: 'overdue',
