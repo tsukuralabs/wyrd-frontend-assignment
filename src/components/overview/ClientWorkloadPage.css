@@ -1,8 +1,30 @@
+.client-workload-rail {
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.client-workload-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.client-workload-rail__card {
+  flex: 0 0 256px;
+  max-width: 82vw;
+  scroll-snap-align: start;
+}
+
+.client-workload-rail__hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .client-workload-card {
   background-color: var(--card-bg);
   border: 1px solid var(--border-card-alt);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   cursor: pointer;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
@@ -20,20 +42,15 @@
 }
 
 .client-workload-card__name {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink-strong);
 }
 
-.client-workload-card__brand {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background-color: var(--menu-hover-bg);
-  color: var(--ink-soft);
+.client-workload-card__brands {
   font-size: 11px;
-  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .client-workload-card__risk {
@@ -68,10 +85,14 @@
 }
 
 .client-workload-metric__label {
-  font-size: 10.5px;
+  font-size: 9.5px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+.client-workload-card__footer {
+  border-top: 1px solid var(--border-metric);
 }
 
 .client-workload-metric__value {

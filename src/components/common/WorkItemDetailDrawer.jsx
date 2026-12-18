@@ -1,3 +1,4 @@
+import COLORS from '../../styles/colors';
 import {
   STATUS_LABELS,
   formatDueDate,
@@ -38,19 +39,21 @@ const WorkItemDetailDrawer = ({
                 : `${item.priority} priority`}
             </span>
           </div>
-          <h2 className="h6 mb-2 fw-semibold">{item.title}</h2>
+          <h2 className="h6 mb-2 fw-semibold" style={{ color: COLORS.ink }}>
+            {item.title}
+          </h2>
           <div className="d-flex flex-wrap gap-4 small text-muted">
             <span>
-              <strong className="text-dark">Client:</strong> {item.client}
+              <strong style={{ color: COLORS.ink }}>Client:</strong> {item.client}
               {clientMeta?.brands?.length
                 ? ` (${clientMeta.brands.join(', ')})`
                 : ''}
             </span>
             <span>
-              <strong className="text-dark">Brand / Type:</strong> {item.brand} · {item.type}
+              <strong style={{ color: COLORS.ink }}>Brand / Type:</strong> {item.brand} · {item.type}
             </span>
             <span>
-              <strong className="text-dark">Due:</strong> {formatDueDate(item.due)}
+              <strong style={{ color: COLORS.ink }}>Due:</strong> {formatDueDate(item.due)}
               {item.status !== 'done' && dayDiff !== null && dayDiff < 0
                 ? ` (${Math.abs(dayDiff)}d overdue)`
                 : item.status !== 'done' && dayDiff === 0
@@ -58,7 +61,7 @@ const WorkItemDetailDrawer = ({
                   : ''}
             </span>
             <span>
-              <strong className="text-dark">Owners:</strong>{' '}
+              <strong style={{ color: COLORS.ink }}>Owners:</strong>{' '}
               {owners
                 .map((owner) => `${owner.name} (${owner.role})`)
                 .join(', ')}

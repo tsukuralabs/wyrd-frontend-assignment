@@ -2,11 +2,19 @@ import { useEffect, useState } from 'react';
 import peopleAndClients from '../../../data/people-and-clients.json';
 import { CloseIcon } from '../../icons/icons';
 import { INTERNAL_NAV_LINKS } from '../../utils/attentionUtils';
+import ThemeToggle from '../common/ThemeToggle';
 
 const PRODUCTION_LINKS = ['Overview', 'All work', 'Shoots', 'Post', 'Deliveries'];
 const CLIENT_LINKS = peopleAndClients.clients.map((client) => client.name);
 
-const Sidebar = ({ activeItem, onSelect, isOpen = false, onClose }) => {
+const Sidebar = ({
+  activeItem,
+  onSelect,
+  isOpen = false,
+  onClose,
+  theme = 'light',
+  onChangeTheme,
+}) => {
   const [internalActive, setInternalActive] = useState('Overview');
   const currentActive = activeItem ?? internalActive;
 
@@ -61,7 +69,7 @@ const Sidebar = ({ activeItem, onSelect, isOpen = false, onClose }) => {
       )}
 
       <aside
-        className={`sidebar offcanvas-lg offcanvas-start sticky-lg-top min-vh-100${
+        className={`sidebar offcanvas-lg offcanvas-start sticky-lg-top min-vh-100 d-flex flex-column${
           isOpen ? ' show' : ''
         }`}
         aria-label="Sidebar navigation"
@@ -78,7 +86,7 @@ const Sidebar = ({ activeItem, onSelect, isOpen = false, onClose }) => {
           </button>
         </div>
 
-        <nav aria-label="Workspace navigation">
+        <nav className="flex-grow-1" aria-label="Workspace navigation">
           <p className="nav-label">Production</p>
           {PRODUCTION_LINKS.map((label) => renderLink(label, false))}
 
@@ -90,6 +98,11 @@ const Sidebar = ({ activeItem, onSelect, isOpen = false, onClose }) => {
           <p className="nav-label">Internal</p>
           {INTERNAL_NAV_LINKS.map((label) => renderLink(label, true))}
         </nav>
+
+        <div className="pt-4 mt-4 border-top" style={{ borderColor: 'var(--rule)' }}>
+          <p className="nav-label mb-2">Theme</p>
+          <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />
+        </div>
       </aside>
     </>
   );

@@ -8,8 +8,13 @@ import InProgressPage from './components/in-progress-box/InProgressPage';
 import OnTrackPage from './components/on-track-box/OnTrackPage';
 import CompletedPage from './components/completed-box/CompletedPage';
 import OverviewPage from './components/overview/OverviewPage';
+import SearchPage from './components/search/SearchPage';
+import ThemeToggle from './components/common/ThemeToggle';
 import { MenuIcon, SearchIcon } from './icons/icons';
-import COLORS from './styles/colors';
+import COLORS, {
+  applyThemeColors,
+  getInitialTheme,
+} from './styles/colors';
 import {
   INTERNAL_NAV_LINKS,
   getNavScopedData,
@@ -20,17 +25,23 @@ const getPageFromHash = () => {
   if (window.location.hash === '#in-progress') return 'in-progress';
   if (window.location.hash === '#on-track') return 'on-track';
   if (window.location.hash === '#completed') return 'completed';
+  if (window.location.hash === '#search') return 'search';
   return 'main';
 };
 
 const App = () => {
+  const [theme, setTheme] = useState(getInitialTheme);
   const [activeNav, setActiveNav] = useState('Overview');
   const [hideDone, setHideDone] = useState(true);
   const [selectedClient, setSelectedClient] = useState(null);
   const [activePage, setActivePage] = useState(getPageFromHash);
   const [focusedItem, setFocusedItem] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchFocusTick, setSearchFocusTick] = useState(0);
+
+  useEffect(() => {
+    applyThemeColors(theme);
+  }, [theme]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -90,6 +101,11 @@ const App = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenSearch = () => {
+    setSearchFocusTick((prev) => prev + 1);
+    handleOpenSubPage('search', '#search', null);
+  };
+
   return (
     <div className="d-flex flex-column flex-lg-row w-100 min-vh-100">
       <header
@@ -111,20 +127,24 @@ const App = () => {
           <span className="mobile-topbar__brand">Workspace</span>
         </button>
 
-        <button
-          type="button"
-          className="mobile-icon-circle"
-          aria-label="Toggle search"
-          aria-expanded={mobileSearchOpen}
-          onClick={() => setMobileSearchOpen((prev) => !prev)}
-          style={{
-            color: COLORS.ink,
-            borderColor: COLORS.rule,
-            backgroundColor: COLORS.sidebar,
-          }}
-        >
-          <SearchIcon />
-        </button>
+        <div className="d-flex align-items-center gap-2">
+          <ThemeToggle theme={theme} onChangeTheme={setTheme} compact />
+
+          <button
+            type="button"
+            className="mobile-icon-circle"
+            aria-label="Open search"
+            aria-expanded={activePage === 'search'}
+            onClick={handleOpenSearch}
+            style={{
+              color: COLORS.ink,
+              borderColor: COLORS.rule,
+              backgroundColor: COLORS.sidebar,
+            }}
+          >
+            <SearchIcon />
+          </button>
+        </div>
       </header>
 
       <header className="mobile-topbar d-none d-md-flex d-lg-none">
@@ -138,7 +158,10 @@ const App = () => {
           <MenuIcon />
         </button>
         <span className="mobile-topbar__brand">Workspace</span>
-        <span className="mobile-topbar__pill text-truncate">{activeNav}</span>
+        <div className="d-flex align-items-center gap-2">
+          <ThemeToggle theme={theme} onChangeTheme={setTheme} compact />
+          <span className="mobile-topbar__pill text-truncate">{activeNav}</span>
+        </div>
       </header>
 
       <Sidebar
@@ -146,6 +169,8 @@ const App = () => {
         onSelect={handleSelectNav}
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+        theme={theme}
+        onChangeTheme={setTheme}
       />
       {activePage === 'needs-attention' ? (
         <AttentionPage
@@ -175,10 +200,20 @@ const App = () => {
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
         />
+      ) : activePage === 'search' ? (
+        <SearchPage
+          workData={workItems}
+          peopleData={peopleAndClients}
+          backLabel={`Back to ${activeNav}`}
+          focusTick={searchFocusTick}
+          onBack={handleBackToMain}
+          onOpenClientInMain={handleOpenClientInMain}
+        />
       ) : activeNav === 'Overview' ? (
         <OverviewPage
           initialClient={selectedClient ?? 'All'}
           onOpenClientInMain={handleOpenClientInMain}
+          onOpenSearch={handleOpenSearch}
         />
       ) : (
         <Body
@@ -187,7 +222,7 @@ const App = () => {
           onToggleHideDone={setHideDone}
           selectedClient={selectedClient}
           onSelectClient={setSelectedClient}
-          mobileSearchOpen={mobileSearchOpen}
+          onOpenSearch={handleOpenSearch}
           onOpenOverview={() => handleSelectNav('Overview')}
           onViewAllAttention={() =>
             handleOpenSubPage('needs-attention', '#needs-attention', null)

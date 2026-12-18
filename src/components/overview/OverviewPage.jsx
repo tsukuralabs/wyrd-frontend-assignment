@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
+import COLORS from '../../styles/colors';
 import {
   buildPeopleAndClientMaps,
   filterByClientAndOwner,
@@ -9,6 +10,7 @@ import {
   getClientWorkloadStats,
 } from '../../utils/attentionUtils';
 import { ArrowRightIcon, BarChartIcon } from '../../icons/icons';
+import Search from '../search/Search';
 import ThemedSelect from '../common/ThemedSelect';
 import WorkItemDetailDrawer from '../common/WorkItemDetailDrawer';
 import RenderAttentionData from '../attention-box/RenderAttentionData';
@@ -26,6 +28,7 @@ const OverviewPage = ({
   peopleData = peopleAndClients,
   initialClient = 'All',
   onOpenClientInMain,
+  onOpenSearch,
 }) => {
   const [statusTab, setStatusTab] = useState('all');
   const [clientFilter, setClientFilter] = useState(initialClient);
@@ -144,8 +147,13 @@ const OverviewPage = ({
               {clientStats.length} clients across {totalBrands} brands · {items.length} deliverables ranked by at-risk workload
             </p>
           </div>
-          <div className="small text-muted">
-            Today: <strong className="text-dark">{formatDueDate(today)}</strong>
+          <div className="d-flex align-items-center gap-3">
+            <div className="d-none d-md-block search-trigger-slot">
+              <Search mode="trigger" onOpenSearch={onOpenSearch} />
+            </div>
+            <div className="small text-muted">
+              Today: <strong style={{ color: COLORS.ink }}>{formatDueDate(today)}</strong>
+            </div>
           </div>
         </header>
 
@@ -167,16 +175,23 @@ const OverviewPage = ({
           }}
         />
 
-        {/* Client Workload Overview Cards */}
+        {/* Client Workload Overview Horizontal Rail */}
         <section className="my-4" aria-label="Client Workload Overview">
-          <div className="d-flex align-items-center gap-2 mb-3">
-            <span className="workload-card__icon d-inline-flex align-items-center">
-              <BarChartIcon />
-            </span>
-            <h2 className="workload-card__title m-0">Client Workload Overview</h2>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div className="d-flex align-items-center gap-2 flex-wrap">
+              <span className="workload-card__icon d-inline-flex align-items-center">
+                <BarChartIcon />
+              </span>
+              <h2 className="workload-card__title m-0">
+                Client Workload Overview ({clientStats.length})
+              </h2>
+              <span className="client-workload-rail__hint">
+                — scroll sideways
+              </span>
+            </div>
           </div>
 
-          <div className="row g-3">
+          <div className="d-flex flex-nowrap overflow-x-auto gap-3 pt-1 pb-2 client-workload-rail">
             {clientStats.map((client) => {
               const isSelected = clientFilter === client.name;
               const riskTone =
@@ -185,118 +200,125 @@ const OverviewPage = ({
                   : client.atRisk > 0
                     ? 'warning'
                     : 'success';
+              const visibleOwners = client.owners.slice(0, 3);
+              const extraOwnerCount =
+                client.owners.length - visibleOwners.length;
 
               return (
-                <div key={client.name} className="col-12 col-md-6 col-xl-4">
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={isSelected}
-                    className={`client-workload-card h-100 d-flex flex-column justify-content-between ${
-                      isSelected ? 'is-selected' : ''
+                <div
+                  key={client.name}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  className={`client-workload-card client-workload-rail__card d-flex flex-column justify-content-between ${isSelected ? 'is-selected' : ''
                     }`}
-                    onClick={() =>
-                      setClientFilter(isSelected ? 'All' : client.name)
+                  onClick={() =>
+                    setClientFilter(isSelected ? 'All' : client.name)
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setClientFilter(isSelected ? 'All' : client.name);
                     }
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setClientFilter(isSelected ? 'All' : client.name);
-                      }
-                    }}
-                  >
-                    <div>
-                      <div className="d-flex justify-content-between align-items-start gap-2">
-                        <div>
-                          <div className="client-workload-card__name">
-                            {client.name}
-                          </div>
-                          <div className="d-flex flex-wrap gap-1 mt-1">
-                            {client.brands.map((brand) => (
-                              <span
-                                key={brand}
-                                className="client-workload-card__brand"
-                              >
-                                {brand}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <span
-                          className={`client-workload-card__risk client-workload-card__risk--${riskTone}`}
+                  }}
+                >
+                  <div>
+                    <div className="d-flex justify-content-between align-items-start gap-2">
+                      <div className="min-w-0">
+                        <div
+                          className="client-workload-card__name text-truncate"
+                          title={client.name}
                         >
-                          {client.atRisk > 0
-                            ? `${client.atRisk} at risk`
-                            : 'On track'}
-                        </span>
-                      </div>
-
-                      <div className="row g-2 client-workload-metrics">
-                        <div className="col-6 col-sm-3">
-                          <div className="client-workload-metric__label">Overdue</div>
-                          <div
-                            className={`client-workload-metric__value ${
-                              client.overdue > 0 ? 'is-danger' : ''
-                            }`}
-                          >
-                            {client.overdue}
-                          </div>
+                          {client.name}
                         </div>
-                        <div className="col-6 col-sm-3">
-                          <div className="client-workload-metric__label">Blocked</div>
-                          <div
-                            className={`client-workload-metric__value ${
-                              client.blocked > 0 ? 'is-warning' : ''
-                            }`}
-                          >
-                            {client.blocked}
-                          </div>
-                        </div>
-                        <div className="col-6 col-sm-3">
-                          <div className="client-workload-metric__label">Urgent</div>
-                          <div
-                            className={`client-workload-metric__value ${
-                              client.urgent > 0 ? 'is-danger' : ''
-                            }`}
-                          >
-                            {client.urgent}
-                          </div>
-                        </div>
-                        <div className="col-6 col-sm-3">
-                          <div className="client-workload-metric__label">Done</div>
-                          <div className="client-workload-metric__value is-success">
-                            {client.done}/{client.total}
-                          </div>
+                        <div
+                          className="client-workload-card__brands text-truncate"
+                          title={client.brands.join(' · ')}
+                        >
+                          {client.brands.join(' · ')}
                         </div>
                       </div>
-                    </div>
 
-                    <div className="d-flex justify-content-between align-items-center gap-2 mt-3 pt-2 border-top border-light-subtle">
-                      <div className="d-flex flex-wrap gap-1">
-                        {client.owners.map((owner) => (
-                          <span
-                            key={owner.initials}
-                            className="client-workload-owner-chip"
-                            title={`${owner.name} (${owner.role})`}
-                          >
-                            {owner.initials}
-                          </span>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        className="client-workload-drill-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpenClientInMain?.(client.name);
-                        }}
+                      <span
+                        className={`client-workload-card__risk client-workload-card__risk--${riskTone} flex-shrink-0`}
                       >
-                        <span>Open in All work</span>
-                        <ArrowRightIcon />
-                      </button>
+                        {client.atRisk > 0
+                          ? `${client.atRisk} at risk`
+                          : 'On track'}
+                      </span>
                     </div>
+
+                    <div className="row g-1 client-workload-metrics">
+                      <div className="col-3">
+                        <div className="client-workload-metric__label">Overdue</div>
+                        <div
+                          className={`client-workload-metric__value ${client.overdue > 0 ? 'is-danger' : ''
+                            }`}
+                        >
+                          {client.overdue}
+                        </div>
+                      </div>
+                      <div className="col-3">
+                        <div className="client-workload-metric__label">Blocked</div>
+                        <div
+                          className={`client-workload-metric__value ${client.blocked > 0 ? 'is-warning' : ''
+                            }`}
+                        >
+                          {client.blocked}
+                        </div>
+                      </div>
+                      <div className="col-3">
+                        <div className="client-workload-metric__label">Urgent</div>
+                        <div
+                          className={`client-workload-metric__value ${client.urgent > 0 ? 'is-danger' : ''
+                            }`}
+                        >
+                          {client.urgent}
+                        </div>
+                      </div>
+                      <div className="col-3">
+                        <div className="client-workload-metric__label">Done</div>
+                        <div className="client-workload-metric__value is-success">
+                          {client.done}/{client.total}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="d-flex justify-content-between align-items-center gap-2 mt-2 pt-2 client-workload-card__footer">
+                    <div
+                      className="d-flex flex-nowrap align-items-center gap-1 overflow-hidden"
+                      title={client.owners
+                        .map((o) => `${o.initials} — ${o.name} (${o.role})`)
+                        .join(', ')}
+                    >
+                      {visibleOwners.map((owner) => (
+                        <span
+                          key={owner.initials}
+                          className="client-workload-owner-chip"
+                          title={`${owner.name} (${owner.role})`}
+                        >
+                          {owner.initials}
+                        </span>
+                      ))}
+                      {extraOwnerCount > 0 && (
+                        <span className="client-workload-owner-chip">
+                          +{extraOwnerCount}
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="client-workload-drill-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenClientInMain?.(client.name);
+                      }}
+                    >
+                      <span>Open in All work</span>
+                      <ArrowRightIcon />
+                    </button>
                   </div>
                 </div>
               );
@@ -317,9 +339,8 @@ const OverviewPage = ({
                 type="button"
                 role="tab"
                 aria-selected={statusTab === tab.key}
-                className={`attention-page-tab client-workload-tab ${
-                  statusTab === tab.key ? 'is-active' : ''
-                }`}
+                className={`attention-page-tab client-workload-tab ${statusTab === tab.key ? 'is-active' : ''
+                  }`}
                 onClick={() => setStatusTab(tab.key)}
               >
                 {tab.label}

@@ -29,7 +29,7 @@ const Body = ({
   onToggleHideDone,
   selectedClient: controlledSelectedClient,
   onSelectClient,
-  mobileSearchOpen = false,
+  onOpenSearch,
   onOpenOverview,
   onViewAllAttention,
   onSelectAttentionItem,
@@ -46,7 +46,6 @@ const Body = ({
   const [internalHideDone, setInternalHideDone] = useState(true);
   const hideDone = controlledHideDone ?? internalHideDone;
   const setHideDone = onToggleHideDone ?? setInternalHideDone;
-  const [selectedItem, setSelectedItem] = useState(null);
   const [internalSelectedClient, setInternalSelectedClient] = useState(null);
   const selectedClient =
     controlledSelectedClient !== undefined
@@ -71,7 +70,6 @@ const Body = ({
     setStatusFilter('all');
     setOwnerFilter('All');
     setQuickFilter(null);
-    setSelectedItem(null);
     setMoreFilters({ type: 'All', brand: 'All', priority: 'All' });
   }, [activeNav]);
 
@@ -193,16 +191,6 @@ const Body = ({
       style={{ backgroundColor: COLORS.page }}
     >
       <div className="container-fluid p-0">
-        {mobileSearchOpen && (
-          <div className="d-md-none mb-3">
-            <Search
-              onSelect={(item, category) =>
-                setSelectedItem({ item, category })
-              }
-            />
-          </div>
-        )}
-
         <header className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-2 gap-md-3 pb-2 pb-md-3">
           {/* Left: Eyebrow + Title */}
           <div>
@@ -233,11 +221,7 @@ const Body = ({
           {/* Right: Search + Group Dropdown + Hide Done Toggle (md+ desktop/tablet bar) */}
           <div className="d-none d-md-flex row g-2 align-items-center">
             <div className="col-12 col-md-auto body-search-slot">
-              <Search
-                onSelect={(item, category) =>
-                  setSelectedItem({ item, category })
-                }
-              />
+              <Search mode="trigger" onOpenSearch={onOpenSearch} />
             </div>
 
             {/* Group By Dropdown */}
@@ -265,9 +249,8 @@ const Body = ({
                         type="button"
                         role="menuitemradio"
                         aria-checked={groupBy === option}
-                        className={`body-group-item ${
-                          groupBy === option ? 'is-selected' : ''
-                        }`}
+                        className={`body-group-item ${groupBy === option ? 'is-selected' : ''
+                          }`}
                         onClick={() => {
                           setGroupBy(option);
                           setGroupMenuOpen(false);
@@ -303,23 +286,6 @@ const Body = ({
 
         {/* Main content area */}
         <section className="mt-3">
-          {selectedItem && (
-            <div className="alert alert-light border small d-flex justify-content-between align-items-center">
-              <span>
-                Selected ({selectedItem.category}):{' '}
-                <strong>
-                  {selectedItem.item.title || selectedItem.item.name}
-                </strong>
-              </span>
-              <button
-                type="button"
-                className="btn-close btn-sm"
-                aria-label="Clear selection"
-                onClick={() => setSelectedItem(null)}
-              />
-            </div>
-          )}
-
           <div className="d-md-none">
             <OverviewGrid
               items={filteredItems}
@@ -345,9 +311,8 @@ const Body = ({
 
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 my-3">
             <div
-              className={`d-flex flex-nowrap flex-md-wrap align-items-center gap-2 pb-1 pb-md-0 ${
-                filterDropdownOpen ? 'flex-wrap' : 'overflow-x-auto'
-              }`}
+              className={`d-flex flex-nowrap flex-md-wrap align-items-center gap-2 pb-1 pb-md-0 ${filterDropdownOpen ? 'flex-wrap' : 'overflow-x-auto'
+                }`}
             >
               <FilterButton
                 status={statusFilter}

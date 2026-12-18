@@ -1,0 +1,59 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow-control);
+}
+
+.theme-toggle--full {
+  display: flex;
+  width: 100%;
+}
+
+.theme-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle--full .theme-toggle__btn {
+  flex: 1 1 0;
+  padding: 6px 10px;
+}
+
+.theme-toggle--compact .theme-toggle__btn {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+}
+
+.theme-toggle__btn:hover {
+  color: var(--ink);
+  background-color: var(--nav-hover-bg);
+}
+
+.theme-toggle__btn.is-active {
+  background-color: var(--green-active-bg);
+  color: var(--green-active-ink);
+  font-weight: 600;
+}
+
+.theme-toggle__btn:focus-visible {
+  outline: 2px solid var(--focus-green-ring);
+  outline-offset: 1px;
+}

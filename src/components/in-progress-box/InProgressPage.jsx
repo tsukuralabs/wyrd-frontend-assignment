@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
+import COLORS from '../../styles/colors';
 import {
   buildPeopleAndClientMaps,
   filterByClientAndOwner,
@@ -126,7 +127,7 @@ const InProgressPage = ({
             </p>
           </div>
           <div className="small text-muted">
-            Today: <strong className="text-dark">{formatDueDate(today)}</strong>
+            Today: <strong style={{ color: COLORS.ink }}>{formatDueDate(today)}</strong>
           </div>
         </header>
 
