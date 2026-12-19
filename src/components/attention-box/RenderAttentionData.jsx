@@ -6,6 +6,7 @@ import {
   getDayDiff,
   resolveOwners,
 } from '../../utils/attentionUtils';
+import EmptyState from '../common/EmptyState';
 import './AttentionBox.css';
 
 const PRIORITY_TEXT = {
@@ -48,11 +49,25 @@ const RenderAttentionData = ({
   highlightOverdue = true,
   onSelectItem,
   emptyMessage = 'No work items currently need attention.',
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
+  emptyIcon,
 }) => {
   const visibleItems = typeof limit === 'number' ? items.slice(0, limit) : items;
 
   if (visibleItems.length === 0) {
-    return <div className="attention-empty-state">{emptyMessage}</div>;
+    return (
+      <EmptyState
+        compact
+        icon={emptyIcon}
+        title={emptyTitle || emptyMessage}
+        description={emptyDescription}
+        actionLabel={emptyActionLabel}
+        onAction={onEmptyAction}
+      />
+    );
   }
 
   const preparedRows = visibleItems.map((item) => {

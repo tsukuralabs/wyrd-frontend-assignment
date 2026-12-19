@@ -10,6 +10,10 @@ const RenderCompletedData = ({
   limit,
   onSelectItem,
   emptyMessage = 'No completed work items found.',
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
 }) => (
   <RenderAttentionData
     items={items}
@@ -21,6 +25,10 @@ const RenderCompletedData = ({
     showReasonTags={false}
     onSelectItem={onSelectItem}
     emptyMessage={emptyMessage}
+    emptyTitle={emptyTitle}
+    emptyDescription={emptyDescription}
+    emptyActionLabel={emptyActionLabel}
+    onEmptyAction={onEmptyAction}
   />
 );
 

@@ -25,12 +25,17 @@ const GROUP_OPTIONS = ['Priority', 'Status', 'Client', 'Due Date'];
 
 const Body = ({
   activeNav,
+  items = workItems.items,
+  today = workItems.today,
+  peopleData = peopleAndClients,
+  navPeopleData = peopleData,
   hideDone: controlledHideDone,
   onToggleHideDone,
   selectedClient: controlledSelectedClient,
   onSelectClient,
   onOpenSearch,
   onOpenOverview,
+  onRestoreData,
   onViewAllAttention,
   onSelectAttentionItem,
   onViewAllInProgress,
@@ -62,8 +67,8 @@ const Body = ({
   });
 
   const navScoped = useMemo(
-    () => getNavScopedData(workItems.items, activeNav, peopleAndClients),
-    [activeNav]
+    () => getNavScopedData(items, activeNav, navPeopleData),
+    [items, activeNav, navPeopleData]
   );
 
   useEffect(() => {
@@ -77,22 +82,22 @@ const Body = ({
     const activeClientName =
       navScoped.scopeType === 'client' ? activeNav : selectedClient;
     const activeClients = activeClientName
-      ? peopleAndClients.clients.filter((c) => c.name === activeClientName)
-      : peopleAndClients.clients;
+      ? (peopleData.clients || []).filter((c) => c.name === activeClientName)
+      : (peopleData.clients || []);
 
     return {
-      clientNames: peopleAndClients.clients.map((c) => c.name),
-      ownerInitials: peopleAndClients.people.map((p) => p.initials),
-      brandNames: activeClients.flatMap((c) => c.brands),
+      clientNames: (peopleData.clients || []).map((c) => c.name),
+      ownerInitials: (peopleData.people || []).map((p) => p.initials),
+      brandNames: activeClients.flatMap((c) => c.brands || []),
       itemTypes: Array.from(
         new Set(navScoped.items.map((item) => item.type).filter(Boolean))
       ),
     };
-  }, [navScoped, activeNav, selectedClient]);
+  }, [navScoped, peopleData, activeNav, selectedClient]);
 
   const pillScopedItems = useMemo(
     () =>
-      filterMainWorkItems(navScoped.items, workItems.today, {
+      filterMainWorkItems(navScoped.items, today, {
         status: statusFilter,
         client:
           navScoped.scopeType === 'client'
@@ -105,6 +110,7 @@ const Body = ({
       }),
     [
       navScoped,
+      today,
       activeNav,
       statusFilter,
       selectedClient,
@@ -115,10 +121,10 @@ const Body = ({
 
   const filteredItems = useMemo(
     () =>
-      filterMainWorkItems(pillScopedItems, workItems.today, {
+      filterMainWorkItems(pillScopedItems, today, {
         quickFilter,
       }),
-    [pillScopedItems, quickFilter]
+    [pillScopedItems, today, quickFilter]
   );
 
   const hasActiveFilters =
@@ -289,7 +295,7 @@ const Body = ({
           <div className="d-md-none">
             <OverviewGrid
               items={filteredItems}
-              today={workItems.today}
+              today={today}
               activeKey={
                 quickFilter === 'urgent' ? 'urgent_high' : quickFilter
               }
@@ -300,12 +306,13 @@ const Body = ({
           {navScoped.scopeType !== 'client' && (
             <ClientWorkloadOverview
               items={navScoped.items}
-              today={workItems.today}
+              today={today}
               selectedClient={selectedClient}
               onSelectClient={(clientName) =>
                 setSelectedClient(selectedClient === clientName ? null : clientName)
               }
               onViewDetails={onOpenOverview}
+              onRestoreData={onRestoreData}
             />
           )}
 
@@ -328,7 +335,7 @@ const Body = ({
                   setSelectedClient(nextClient);
                   if (nextClient) {
                     const allowedBrands =
-                      peopleAndClients.clients.find((c) => c.name === nextClient)
+                      (peopleData.clients || []).find((c) => c.name === nextClient)
                         ?.brands ?? [];
                     if (
                       moreFilters.brand !== 'All' &&
@@ -343,7 +350,7 @@ const Body = ({
 
               <FilterPills
                 items={pillScopedItems}
-                today={workItems.today}
+                today={today}
                 activeQuickFilter={quickFilter}
                 onSelectQuickFilter={setQuickFilter}
               />
@@ -380,11 +387,31 @@ const Body = ({
             <>
               <AttentionBox
                 items={filteredItems}
-                today={workItems.today}
-                emptyMessage={
+                today={today}
+                peopleData={peopleData}
+                emptyTitle={
+                  hasActiveFilters
+                    ? 'No matching attention items'
+                    : onRestoreData
+                      ? 'No work items yet'
+                      : undefined
+                }
+                emptyDescription={
                   hasActiveFilters
                     ? 'No attention items match the selected filters.'
-                    : undefined
+                    : onRestoreData
+                      ? 'Switch back to Normal data to view sample deliverables.'
+                      : undefined
+                }
+                emptyActionLabel={
+                  hasActiveFilters
+                    ? 'Reset filters'
+                    : onRestoreData
+                      ? 'Load normal data'
+                      : undefined
+                }
+                onEmptyAction={
+                  hasActiveFilters ? handleResetMainFilters : onRestoreData
                 }
                 onViewAll={onViewAllAttention}
                 onSelectItem={onSelectAttentionItem}
@@ -392,11 +419,31 @@ const Body = ({
 
               <InProgressBox
                 items={filteredItems}
-                today={workItems.today}
-                emptyMessage={
+                today={today}
+                peopleData={peopleData}
+                emptyTitle={
+                  hasActiveFilters
+                    ? 'No matching in-progress items'
+                    : onRestoreData
+                      ? 'No work items yet'
+                      : undefined
+                }
+                emptyDescription={
                   hasActiveFilters
                     ? 'No in-progress items match the selected filters.'
-                    : undefined
+                    : onRestoreData
+                      ? 'Active and queued items will appear here once data is loaded.'
+                      : undefined
+                }
+                emptyActionLabel={
+                  hasActiveFilters
+                    ? 'Reset filters'
+                    : onRestoreData
+                      ? 'Load normal data'
+                      : undefined
+                }
+                onEmptyAction={
+                  hasActiveFilters ? handleResetMainFilters : onRestoreData
                 }
                 onViewAll={onViewAllInProgress}
                 onSelectItem={onSelectInProgressItem}
@@ -404,11 +451,31 @@ const Body = ({
 
               <OnTrackBox
                 items={filteredItems}
-                today={workItems.today}
-                emptyMessage={
+                today={today}
+                peopleData={peopleData}
+                emptyTitle={
+                  hasActiveFilters
+                    ? 'No matching on-track items'
+                    : onRestoreData
+                      ? 'No work items yet'
+                      : undefined
+                }
+                emptyDescription={
                   hasActiveFilters
                     ? 'No on-track items match the selected filters.'
-                    : undefined
+                    : onRestoreData
+                      ? 'On-schedule deliverables will appear here once data is loaded.'
+                      : undefined
+                }
+                emptyActionLabel={
+                  hasActiveFilters
+                    ? 'Reset filters'
+                    : onRestoreData
+                      ? 'Load normal data'
+                      : undefined
+                }
+                onEmptyAction={
+                  hasActiveFilters ? handleResetMainFilters : onRestoreData
                 }
                 onViewAll={onViewAllOnTrack}
                 onSelectItem={onSelectOnTrackItem}
@@ -417,11 +484,31 @@ const Body = ({
               {!hideDone && (
                 <CompletedBox
                   items={filteredItems}
-                  today={workItems.today}
-                  emptyMessage={
+                  today={today}
+                  peopleData={peopleData}
+                  emptyTitle={
+                    hasActiveFilters
+                      ? 'No matching completed items'
+                      : onRestoreData
+                        ? 'No completed items yet'
+                        : undefined
+                  }
+                  emptyDescription={
                     hasActiveFilters
                       ? 'No completed items match the selected filters.'
-                      : undefined
+                      : onRestoreData
+                        ? 'Finished deliverables will appear here once data is loaded.'
+                        : undefined
+                  }
+                  emptyActionLabel={
+                    hasActiveFilters
+                      ? 'Reset filters'
+                      : onRestoreData
+                        ? 'Load normal data'
+                        : undefined
+                  }
+                  onEmptyAction={
+                    hasActiveFilters ? handleResetMainFilters : onRestoreData
                   }
                   onViewAll={onViewAllCompleted}
                   onSelectItem={onSelectCompletedItem}
@@ -431,9 +518,34 @@ const Body = ({
           ) : (
             <GroupedWorkBoxes
               items={filteredItems}
-              today={workItems.today}
+              today={today}
+              peopleData={peopleData}
               groupBy={groupBy}
               hideDone={hideDone}
+              emptyTitle={
+                hasActiveFilters
+                  ? 'No matching work items'
+                  : onRestoreData
+                    ? 'No work items yet'
+                    : 'No work items to display'
+              }
+              emptyDescription={
+                hasActiveFilters
+                  ? 'No work items match the selected filters.'
+                  : onRestoreData
+                    ? 'Switch back to Normal data to view grouped deliverables.'
+                    : undefined
+              }
+              emptyActionLabel={
+                hasActiveFilters
+                  ? 'Reset filters'
+                  : onRestoreData
+                    ? 'Load normal data'
+                    : undefined
+              }
+              onEmptyAction={
+                hasActiveFilters ? handleResetMainFilters : onRestoreData
+              }
             />
           )}
         </section>

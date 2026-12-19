@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import workItems from '../../../data/work-items.json';
 import COLORS from '../../styles/colors';
 import { ArrowRightIcon, BarChartIcon } from '../../icons/icons';
+import EmptyState from '../common/EmptyState';
 import './ClientWorkloadOverview.css';
 
 const ClientWorkloadOverview = ({
@@ -10,6 +11,7 @@ const ClientWorkloadOverview = ({
   selectedClient = null,
   onSelectClient,
   onViewDetails,
+  onRestoreData,
 }) => {
   const clients = useMemo(() => {
     const map = new Map();
@@ -113,7 +115,16 @@ const ClientWorkloadOverview = ({
       </div>
 
       {/* Clients Grid (horizontal 3-up scroll on mobile, grid on md+) */}
-      <div className="row flex-nowrap flex-md-wrap overflow-x-auto g-2 g-lg-0 workload-grid">
+      {clients.length === 0 ? (
+        <EmptyState
+          compact
+          title="No client workload data"
+          description="Client metrics will appear here when deliverables are available."
+          actionLabel={onRestoreData ? 'Load normal data' : undefined}
+          onAction={onRestoreData}
+        />
+      ) : (
+        <div className="row flex-nowrap flex-md-wrap overflow-x-auto g-2 g-lg-0 workload-grid">
         {clients.map((client, index) => (
           <div
             key={client.name}
@@ -170,7 +181,8 @@ const ClientWorkloadOverview = ({
             </button>
           </div>
         ))}
-      </div>
+        </div>
+      )}
     </section>
   );
 };

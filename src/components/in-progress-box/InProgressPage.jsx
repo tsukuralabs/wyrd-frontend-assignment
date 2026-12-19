@@ -25,6 +25,7 @@ const InProgressPage = ({
   initialSelectedItem = null,
   backLabel = 'Back to All work',
   onBack,
+  onRestoreData,
 }) => {
   const [statusTab, setStatusTab] = useState('all');
   const [clientFilter, setClientFilter] = useState('All');
@@ -221,7 +222,36 @@ const InProgressPage = ({
             today={today}
             peopleMap={peopleMap}
             onSelectItem={setSelectedItem}
-            emptyMessage="No items match the selected filters."
+            emptyTitle={
+              hasActiveFilters
+                ? 'No matching in-progress items'
+                : onRestoreData
+                  ? 'No in-progress items yet'
+                  : 'No active or upcoming work items found.'
+            }
+            emptyDescription={
+              hasActiveFilters
+                ? 'No items match the selected filters.'
+                : onRestoreData
+                  ? 'Switch back to Normal data to view active and queued deliverables.'
+                  : undefined
+            }
+            emptyActionLabel={
+              hasActiveFilters
+                ? 'Reset filters'
+                : onRestoreData
+                  ? 'Load normal data'
+                  : undefined
+            }
+            onEmptyAction={
+              hasActiveFilters
+                ? () => {
+                  setStatusTab('all');
+                  setClientFilter('All');
+                  setOwnerFilter('All');
+                }
+                : onRestoreData
+            }
           />
         </section>
       </div>

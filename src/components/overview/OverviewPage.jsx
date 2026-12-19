@@ -13,6 +13,7 @@ import { ArrowRightIcon, BarChartIcon } from '../../icons/icons';
 import Search from '../search/Search';
 import ThemedSelect from '../common/ThemedSelect';
 import WorkItemDetailDrawer from '../common/WorkItemDetailDrawer';
+import EmptyState from '../common/EmptyState';
 import RenderAttentionData from '../attention-box/RenderAttentionData';
 import OverviewGrid from './OverviewGrid';
 import '../attention-box/AttentionBox.css';
@@ -29,6 +30,7 @@ const OverviewPage = ({
   initialClient = 'All',
   onOpenClientInMain,
   onOpenSearch,
+  onRestoreData,
 }) => {
   const [statusTab, setStatusTab] = useState('all');
   const [clientFilter, setClientFilter] = useState(initialClient);
@@ -185,13 +187,25 @@ const OverviewPage = ({
               <h2 className="workload-card__title m-0">
                 Client Workload Overview ({clientStats.length})
               </h2>
-              <span className="client-workload-rail__hint">
-                — scroll sideways
-              </span>
+              {clientStats.length > 0 && (
+                <span className="client-workload-rail__hint">
+                  — scroll sideways
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="d-flex flex-nowrap overflow-x-auto gap-3 pt-1 pb-2 client-workload-rail">
+          {clientStats.length === 0 ? (
+            <EmptyState
+              compact
+              bordered
+              title="No client workload data"
+              description="There are no active clients or deliverables to summarize right now."
+              actionLabel={onRestoreData ? 'Load normal data' : undefined}
+              onAction={onRestoreData}
+            />
+          ) : (
+            <div className="d-flex flex-nowrap overflow-x-auto gap-3 pt-1 pb-2 client-workload-rail">
             {clientStats.map((client) => {
               const isSelected = clientFilter === client.name;
               const riskTone =
@@ -323,7 +337,8 @@ const OverviewPage = ({
                 </div>
               );
             })}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Filter Controls */}
@@ -418,7 +433,36 @@ const OverviewPage = ({
             peopleMap={peopleMap}
             showReasonTags
             onSelectItem={setSelectedItem}
-            emptyMessage="No deliverables match the selected filters."
+            emptyTitle={
+              hasActiveFilters
+                ? 'No matching deliverables'
+                : onRestoreData
+                  ? 'No deliverables yet'
+                  : 'No deliverables available'
+            }
+            emptyDescription={
+              hasActiveFilters
+                ? 'No deliverables match the selected filters.'
+                : onRestoreData
+                  ? 'Switch back to Normal data to populate the overview.'
+                  : undefined
+            }
+            emptyActionLabel={
+              hasActiveFilters
+                ? 'Reset filters'
+                : onRestoreData
+                  ? 'Load normal data'
+                  : undefined
+            }
+            onEmptyAction={
+              hasActiveFilters
+                ? () => {
+                  setStatusTab('all');
+                  setClientFilter('All');
+                  setOwnerFilter('All');
+                }
+                : onRestoreData
+            }
           />
         </section>
       </div>

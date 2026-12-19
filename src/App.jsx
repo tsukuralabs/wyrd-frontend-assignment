@@ -19,6 +19,7 @@ import {
   INTERNAL_NAV_LINKS,
   getNavScopedData,
 } from './utils/attentionUtils';
+import { getDataForState } from './utils/dataStateUtils';
 
 const getPageFromHash = () => {
   if (window.location.hash === '#needs-attention') return 'needs-attention';
@@ -31,6 +32,7 @@ const getPageFromHash = () => {
 
 const App = () => {
   const [theme, setTheme] = useState(getInitialTheme);
+  const [dataState, setDataState] = useState('normal');
   const [activeNav, setActiveNav] = useState('Overview');
   const [hideDone, setHideDone] = useState(true);
   const [selectedClient, setSelectedClient] = useState(null);
@@ -72,9 +74,28 @@ const App = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const { workData: activeWorkData, peopleData: activePeopleData } = useMemo(
+    () => getDataForState(dataState, workItems, peopleAndClients),
+    [dataState]
+  );
+
+  const isDataEmpty = activeWorkData.items.length === 0;
+
+  const handleChangeDataState = (nextState) => {
+    setDataState(nextState);
+    setFocusedItem(null);
+    if (nextState === 'empty') {
+      setSelectedClient(null);
+    }
+  };
+
+  const handleRestoreNormalData = isDataEmpty
+    ? () => handleChangeDataState('normal')
+    : undefined;
+
   const navScoped = useMemo(
-    () => getNavScopedData(workItems.items, activeNav, peopleAndClients),
-    [activeNav]
+    () => getNavScopedData(activeWorkData.items, activeNav, peopleAndClients),
+    [activeWorkData.items, activeNav]
   );
 
   const handleOpenSubPage = (page, hash, item = null) => {
@@ -171,59 +192,83 @@ const App = () => {
         onClose={() => setMobileMenuOpen(false)}
         theme={theme}
         onChangeTheme={setTheme}
+        dataState={dataState}
+        onChangeDataState={handleChangeDataState}
       />
       {activePage === 'needs-attention' ? (
         <AttentionPage
           items={navScoped.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
           backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : activePage === 'in-progress' ? (
         <InProgressPage
           items={navScoped.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
           backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : activePage === 'on-track' ? (
         <OnTrackPage
           items={navScoped.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
           backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : activePage === 'completed' ? (
         <CompletedPage
           items={navScoped.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
           backLabel={`Back to ${activeNav}`}
           initialSelectedItem={focusedItem}
           onBack={handleBackToMain}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : activePage === 'search' ? (
         <SearchPage
-          workData={workItems}
-          peopleData={peopleAndClients}
+          workData={activeWorkData}
+          peopleData={activePeopleData}
           backLabel={`Back to ${activeNav}`}
           focusTick={searchFocusTick}
           onBack={handleBackToMain}
           onOpenClientInMain={handleOpenClientInMain}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : activeNav === 'Overview' ? (
         <OverviewPage
+          items={activeWorkData.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
           initialClient={selectedClient ?? 'All'}
           onOpenClientInMain={handleOpenClientInMain}
           onOpenSearch={handleOpenSearch}
+          onRestoreData={handleRestoreNormalData}
         />
       ) : (
         <Body
           activeNav={activeNav}
+          items={activeWorkData.items}
+          today={activeWorkData.today}
+          peopleData={activePeopleData}
+          navPeopleData={peopleAndClients}
           hideDone={hideDone}
           onToggleHideDone={setHideDone}
           selectedClient={selectedClient}
           onSelectClient={setSelectedClient}
           onOpenSearch={handleOpenSearch}
           onOpenOverview={() => handleSelectNav('Overview')}
+          onRestoreData={handleRestoreNormalData}
           onViewAllAttention={() =>
             handleOpenSubPage('needs-attention', '#needs-attention', null)
           }

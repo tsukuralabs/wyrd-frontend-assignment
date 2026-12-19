@@ -201,3 +201,21 @@ export const HalfMoonIcon = ({ size = 15 }) => (
     <path d="M6.2 1.8a.5.5 0 0 1 .49.62A5.2 5.2 0 0 0 13.58 9.3a.5.5 0 0 1 .65.62A6.5 6.5 0 1 1 6.2 1.8Z" />
   </svg>
 );
+
+export const EmptyTrayIcon = ({ size = 20 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 13l3-7h12l3 7" />
+    <path d="M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />
+    <path d="M3 13h5l1.5 2.5h5L16 13h5" />
+  </svg>
+);

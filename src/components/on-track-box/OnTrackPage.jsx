@@ -25,6 +25,7 @@ const OnTrackPage = ({
   initialSelectedItem = null,
   backLabel = 'Back to All work',
   onBack,
+  onRestoreData,
 }) => {
   const [statusTab, setStatusTab] = useState('all');
   const [clientFilter, setClientFilter] = useState('All');
@@ -227,7 +228,36 @@ const OnTrackPage = ({
             today={today}
             peopleMap={peopleMap}
             onSelectItem={setSelectedItem}
-            emptyMessage="No on-track items match the selected filters."
+            emptyTitle={
+              hasActiveFilters
+                ? 'No matching on-track items'
+                : onRestoreData
+                  ? 'No on-track items yet'
+                  : 'No on-track work items found.'
+            }
+            emptyDescription={
+              hasActiveFilters
+                ? 'No on-track items match the selected filters.'
+                : onRestoreData
+                  ? 'Switch back to Normal data to view on-schedule deliverables.'
+                  : undefined
+            }
+            emptyActionLabel={
+              hasActiveFilters
+                ? 'Reset filters'
+                : onRestoreData
+                  ? 'Load normal data'
+                  : undefined
+            }
+            onEmptyAction={
+              hasActiveFilters
+                ? () => {
+                  setStatusTab('all');
+                  setClientFilter('All');
+                  setOwnerFilter('All');
+                }
+                : onRestoreData
+            }
           />
         </section>
       </div>

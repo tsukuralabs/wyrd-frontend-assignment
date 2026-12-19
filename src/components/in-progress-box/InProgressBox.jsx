@@ -21,6 +21,10 @@ const InProgressBox = ({
   peopleData = peopleAndClients,
   previewLimit = 3,
   emptyMessage,
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
   onViewAll,
   onSelectItem,
 }) => {
@@ -68,6 +72,10 @@ const InProgressBox = ({
         peopleMap={peopleMap}
         limit={previewLimit}
         emptyMessage={emptyMessage}
+        emptyTitle={emptyTitle}
+        emptyDescription={emptyDescription}
+        emptyActionLabel={emptyActionLabel}
+        onEmptyAction={onEmptyAction}
         onSelectItem={onSelectItem}
       />
     </section>

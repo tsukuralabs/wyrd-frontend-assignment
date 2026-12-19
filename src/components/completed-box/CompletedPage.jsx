@@ -25,6 +25,7 @@ const CompletedPage = ({
   initialSelectedItem = null,
   backLabel = 'Back to All work',
   onBack,
+  onRestoreData,
 }) => {
   const [priorityTab, setPriorityTab] = useState('all');
   const [clientFilter, setClientFilter] = useState('All');
@@ -214,7 +215,36 @@ const CompletedPage = ({
             today={today}
             peopleMap={peopleMap}
             onSelectItem={setSelectedItem}
-            emptyMessage="No completed items match the selected filters."
+            emptyTitle={
+              hasActiveFilters
+                ? 'No matching completed items'
+                : onRestoreData
+                  ? 'No completed items yet'
+                  : 'No completed work items found.'
+            }
+            emptyDescription={
+              hasActiveFilters
+                ? 'No completed items match the selected filters.'
+                : onRestoreData
+                  ? 'Switch back to Normal data to view finished deliverables.'
+                  : undefined
+            }
+            emptyActionLabel={
+              hasActiveFilters
+                ? 'Reset filters'
+                : onRestoreData
+                  ? 'Load normal data'
+                  : undefined
+            }
+            onEmptyAction={
+              hasActiveFilters
+                ? () => {
+                  setPriorityTab('all');
+                  setClientFilter('All');
+                  setOwnerFilter('All');
+                }
+                : onRestoreData
+            }
           />
         </section>
       </div>

@@ -14,6 +14,7 @@ import {
 import { buildSearchIndex, rankSearchResults } from '../../utils/searchUtils';
 import RenderAttentionData from '../attention-box/RenderAttentionData';
 import WorkItemDetailDrawer from '../common/WorkItemDetailDrawer';
+import EmptyState from '../common/EmptyState';
 import Search from './Search';
 import '../attention-box/AttentionBox.css';
 import '../overview/ClientWorkloadPage.css';
@@ -40,6 +41,7 @@ const SearchPage = ({
   focusTick = 0,
   onBack,
   onOpenClientInMain,
+  onRestoreData,
 }) => {
   const [query, setQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
@@ -200,7 +202,7 @@ const SearchPage = ({
             </div>
           </div>
 
-          {isBrowseMode && (
+          {isBrowseMode && items.length > 0 && (
             <div className="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3 search-page-results-fade">
               <span className="small text-muted">Try:</span>
               {QUICK_SUGGESTIONS.map((suggestion) => (
@@ -231,16 +233,21 @@ const SearchPage = ({
           />
 
           {isBrowseMode ? (
-            <section className="attention-box client-workload-table-box p-4 text-center">
-              <div className="d-inline-flex align-items-center justify-content-center mb-2 text-muted">
-                <SearchIcon />
-              </div>
-              <div className="fw-semibold mb-1" style={{ color: COLORS.ink }}>
-                Type to search workspace data
-              </div>
-              <div className="small text-muted">
-                Search across work item IDs, titles, statuses, priorities, clients, brands, and team members.
-              </div>
+            <section className="attention-box client-workload-table-box">
+              {items.length === 0 && clients.length === 0 && people.length === 0 ? (
+                <EmptyState
+                  title="No workspace data to search"
+                  description="There are currently no deliverables, clients, or team members indexed."
+                  actionLabel={onRestoreData ? 'Load normal data' : undefined}
+                  onAction={onRestoreData}
+                />
+              ) : (
+                <EmptyState
+                  icon={<SearchIcon />}
+                  title="Type to search workspace data"
+                  description="Search across work item IDs, titles, statuses, priorities, clients, brands, and team members."
+                />
+              )}
             </section>
           ) : (
             <>
@@ -275,17 +282,14 @@ const SearchPage = ({
               </div>
 
               {totalMatches === 0 && (
-                <section className="attention-box client-workload-table-box p-4 text-center">
-                  <div className="d-inline-flex align-items-center justify-content-center mb-2 text-muted">
-                    <SearchIcon />
-                  </div>
-                  <div className="fw-semibold mb-1" style={{ color: COLORS.ink }}>
-                    No results found
-                  </div>
-                  <div className="small text-muted">
-                    No deliverables, clients, or people matched &ldquo;
-                    {trimmedQuery}&rdquo;.
-                  </div>
+                <section className="attention-box client-workload-table-box">
+                  <EmptyState
+                    icon={<SearchIcon />}
+                    title="No results found"
+                    description={`No deliverables, clients, or people matched "${trimmedQuery}".`}
+                    actionLabel="Clear search"
+                    onAction={handleReset}
+                  />
                 </section>
               )}
 

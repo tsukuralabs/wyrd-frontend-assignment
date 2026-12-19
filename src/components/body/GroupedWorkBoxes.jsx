@@ -12,6 +12,7 @@ import {
 } from '../../utils/attentionUtils';
 import RenderAttentionData from '../attention-box/RenderAttentionData';
 import WorkItemDetailDrawer from '../common/WorkItemDetailDrawer';
+import EmptyState from '../common/EmptyState';
 import '../attention-box/AttentionBox.css';
 import '../in-progress-box/InProgressBox.css';
 import '../on-track-box/OnTrackBox.css';
@@ -62,6 +63,10 @@ const GroupedWorkBoxes = ({
   groupBy,
   hideDone = true,
   peopleData = peopleAndClients,
+  emptyTitle = 'No work items match the selected filters.',
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
 }) => {
   const [expandedGroups, setExpandedGroups] = useState({});
   const [selectedItem, setSelectedItem] = useState(null);
@@ -83,9 +88,12 @@ const GroupedWorkBoxes = ({
   if (groups.length === 0) {
     return (
       <section className="attention-box completed-box my-3">
-        <div className="attention-empty-state">
-          No work items match the selected filters.
-        </div>
+        <EmptyState
+          title={emptyTitle}
+          description={emptyDescription}
+          actionLabel={emptyActionLabel}
+          onAction={onEmptyAction}
+        />
       </section>
     );
   }

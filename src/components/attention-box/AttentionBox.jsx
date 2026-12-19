@@ -20,6 +20,10 @@ const AttentionBox = ({
   peopleData = peopleAndClients,
   previewLimit = 3,
   emptyMessage,
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
   onViewAll,
   onSelectItem,
 }) => {
@@ -71,6 +75,10 @@ const AttentionBox = ({
         limit={previewLimit}
         tone="danger"
         emptyMessage={emptyMessage}
+        emptyTitle={emptyTitle}
+        emptyDescription={emptyDescription}
+        emptyActionLabel={emptyActionLabel}
+        onEmptyAction={onEmptyAction}
         onSelectItem={onSelectItem}
       />
     </section>

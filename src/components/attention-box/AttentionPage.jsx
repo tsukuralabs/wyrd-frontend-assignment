@@ -25,6 +25,7 @@ const AttentionPage = ({
   initialSelectedItem = null,
   backLabel = 'Back to All work',
   onBack,
+  onRestoreData,
 }) => {
   const [reasonFilter, setReasonFilter] = useState('all');
   const [clientFilter, setClientFilter] = useState('All');
@@ -230,7 +231,36 @@ const AttentionPage = ({
             peopleMap={peopleMap}
             showReasonTags
             onSelectItem={setSelectedItem}
-            emptyMessage="No attention items match the selected filters."
+            emptyTitle={
+              hasActiveFilters
+                ? 'No matching attention items'
+                : onRestoreData
+                  ? 'No attention items yet'
+                  : 'No work items currently need attention.'
+            }
+            emptyDescription={
+              hasActiveFilters
+                ? 'No attention items match the selected filters.'
+                : onRestoreData
+                  ? 'Switch back to Normal data to inspect overdue, blocked, and urgent items.'
+                  : undefined
+            }
+            emptyActionLabel={
+              hasActiveFilters
+                ? 'Reset filters'
+                : onRestoreData
+                  ? 'Load normal data'
+                  : undefined
+            }
+            onEmptyAction={
+              hasActiveFilters
+                ? () => {
+                  setReasonFilter('all');
+                  setClientFilter('All');
+                  setOwnerFilter('All');
+                }
+                : onRestoreData
+            }
           />
         </section>
       </div>

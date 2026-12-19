@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import peopleAndClients from '../../../data/people-and-clients.json';
 import { CloseIcon } from '../../icons/icons';
 import { INTERNAL_NAV_LINKS } from '../../utils/attentionUtils';
+import { DATA_STATES } from '../../utils/dataStateUtils';
 import ThemeToggle from '../common/ThemeToggle';
 
 const PRODUCTION_LINKS = ['Overview', 'All work', 'Shoots', 'Post', 'Deliveries'];
@@ -14,6 +15,8 @@ const Sidebar = ({
   onClose,
   theme = 'light',
   onChangeTheme,
+  dataState = 'normal',
+  onChangeDataState,
 }) => {
   const [internalActive, setInternalActive] = useState('Overview');
   const currentActive = activeItem ?? internalActive;
@@ -100,6 +103,28 @@ const Sidebar = ({
         </nav>
 
         <div className="pt-4 mt-4 border-top" style={{ borderColor: 'var(--rule)' }}>
+          <p className="nav-label mb-2">Data state</p>
+          <div
+            className="theme-toggle theme-toggle--full mb-3"
+            role="group"
+            aria-label="Data state"
+          >
+            {DATA_STATES.map((state) => {
+              const isActive = dataState === state.key;
+              return (
+                <button
+                  key={state.key}
+                  type="button"
+                  className={`theme-toggle__btn ${isActive ? 'is-active' : ''}`}
+                  aria-pressed={isActive}
+                  onClick={() => onChangeDataState?.(state.key)}
+                >
+                  <span>{state.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <p className="nav-label mb-2">Theme</p>
           <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />
         </div>

@@ -11,6 +11,10 @@ const RenderInProgressData = ({
   limit,
   onSelectItem,
   emptyMessage = 'No active or upcoming work items found.',
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
 }) => (
   <RenderAttentionData
     items={items}
@@ -22,6 +26,10 @@ const RenderInProgressData = ({
     showReasonTags={false}
     onSelectItem={onSelectItem}
     emptyMessage={emptyMessage}
+    emptyTitle={emptyTitle}
+    emptyDescription={emptyDescription}
+    emptyActionLabel={emptyActionLabel}
+    onEmptyAction={onEmptyAction}
   />
 );
 

@@ -21,6 +21,10 @@ const OnTrackBox = ({
   peopleData = peopleAndClients,
   previewLimit = 3,
   emptyMessage,
+  emptyTitle,
+  emptyDescription,
+  emptyActionLabel,
+  onEmptyAction,
   onViewAll,
   onSelectItem,
 }) => {
@@ -69,6 +73,10 @@ const OnTrackBox = ({
         peopleMap={peopleMap}
         limit={previewLimit}
         emptyMessage={emptyMessage}
+        emptyTitle={emptyTitle}
+        emptyDescription={emptyDescription}
+        emptyActionLabel={emptyActionLabel}
+        onEmptyAction={onEmptyAction}
         onSelectItem={onSelectItem}
       />
     </section>

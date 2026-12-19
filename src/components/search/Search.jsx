@@ -3,6 +3,7 @@ import workItems from '../../../data/work-items.json';
 import peopleAndClients from '../../../data/people-and-clients.json';
 import { CloseIcon, SearchIcon } from '../../icons/icons';
 import { buildSearchIndex, rankSearchResults } from '../../utils/searchUtils';
+import EmptyState from '../common/EmptyState';
 import './search.css';
 
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -242,8 +243,13 @@ const Search = ({
               );
             })
           ) : (
-            <li className="list-group-item search-empty-item text-center py-3 small">
-              No matching results for &ldquo;{trimmedQuery}&rdquo;
+            <li className="list-group-item search-empty-item p-0">
+              <EmptyState
+                compact
+                icon={<SearchIcon />}
+                title="No matching results"
+                description={`Nothing matched "${trimmedQuery}".`}
+              />
             </li>
           )}
         </ul>
