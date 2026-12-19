@@ -30,6 +30,7 @@
     max-width: 210px;
     transform: scale(0.96);
   }
+
   100% {
     opacity: 1;
     max-width: 780px;
@@ -42,6 +43,7 @@
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -49,6 +51,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .search-expand-shell,
   .search-page-results-fade {
     animation: none;
